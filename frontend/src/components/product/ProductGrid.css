@@ -1,0 +1,312 @@
+
+/* ========================================
+   AR STORE — PRODUCT GRID
+======================================== */
+
+.ar-product-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: 24px;
+
+    width: 100%;
+
+    margin-top: 25px;
+}
+
+.ar-product-grid > * {
+    min-width: 0;
+}
+
+/* ========================================
+   LOADING STATE
+======================================== */
+
+.ar-product-grid-loading {
+    width: 100%;
+
+    min-height: 350px;
+
+    margin-top: 25px;
+}
+
+/* ========================================
+   EMPTY AND ERROR STATES
+======================================== */
+
+.ar-product-grid-state {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 20px;
+
+    width: 100%;
+    min-height: 380px;
+
+    margin-top: 25px;
+    padding: 50px 25px;
+
+    text-align: center;
+
+    background: radial-gradient(
+        ellipse at center,
+        rgba(139, 92, 246, 0.07),
+        rgba(20, 20, 32, 0.5) 70%
+    );
+
+    border: 1px dashed
+        rgba(139, 92, 246, 0.25);
+
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+/* ========================================
+   STATE ICON
+======================================== */
+
+.ar-product-state-icon {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 110px;
+    height: 110px;
+
+    color: #a78bfa;
+
+    background: linear-gradient(
+        145deg,
+        rgba(139, 92, 246, 0.16),
+        rgba(139, 92, 246, 0.03)
+    );
+
+    border: 1px solid
+        rgba(139, 92, 246, 0.25);
+
+    border-radius: 28px;
+
+    box-shadow:
+        0 0 40px rgba(139, 92, 246, 0.1);
+
+    animation: arProductStateFloat
+        4s ease-in-out infinite;
+}
+
+.ar-product-state-icon::before {
+    content: "";
+
+    position: absolute;
+    inset: -10px;
+
+    border: 1px dashed
+        rgba(139, 92, 246, 0.15);
+
+    border-radius: 35px;
+
+    pointer-events: none;
+}
+
+.ar-product-state-icon.error {
+    color: #f87171;
+
+    background: rgba(239, 68, 68, 0.08);
+
+    border-color:
+        rgba(239, 68, 68, 0.25);
+
+    box-shadow:
+        0 0 35px rgba(239, 68, 68, 0.08);
+}
+
+.ar-product-state-icon.error::before {
+    border-color:
+        rgba(239, 68, 68, 0.15);
+}
+
+/* ========================================
+   STATE CONTENT
+======================================== */
+
+.ar-product-grid-state h3 {
+    margin: 8px 0 0;
+
+    font-family: var(--font-heading);
+    font-size: 25px;
+    font-weight: 600;
+
+    color: var(--text-primary);
+}
+
+.ar-product-grid-state p {
+    max-width: 460px;
+
+    margin: 0;
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    color: var(--text-secondary);
+}
+
+.ar-product-grid-state .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    min-height: 45px;
+
+    margin-top: 5px;
+    padding: 12px 22px;
+
+    font-size: 13px;
+
+    border-radius: 10px;
+}
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+@keyframes arProductStateFloat {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* ========================================
+   LARGE DESKTOP
+======================================== */
+
+@media (min-width: 1440px) {
+    .ar-product-grid {
+        gap: 28px;
+    }
+}
+
+/* ========================================
+   SMALL LAPTOPS
+======================================== */
+
+@media (max-width: 1200px) {
+    .ar-product-grid {
+        gap: 18px;
+    }
+}
+
+/* ========================================
+   TABLETS
+======================================== */
+
+@media (max-width: 1024px) {
+    .ar-product-grid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+        gap: 16px;
+    }
+}
+
+/* ========================================
+   MOBILE DEVICES
+======================================== */
+
+@media (max-width: 768px) {
+    .ar-product-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 14px;
+
+        margin-top: 20px;
+    }
+
+    .ar-product-grid-state {
+        min-height: 320px;
+
+        padding: 35px 20px;
+
+        gap: 16px;
+    }
+
+    .ar-product-state-icon {
+        width: 90px;
+        height: 90px;
+
+        border-radius: 22px;
+    }
+
+    .ar-product-grid-state h3 {
+        font-size: 21px;
+    }
+
+    .ar-product-grid-state p {
+        font-size: 13px;
+    }
+}
+
+/* ========================================
+   SMALL MOBILE DEVICES
+======================================== */
+
+@media (max-width: 480px) {
+    .ar-product-grid {
+        gap: 10px;
+
+        margin-top: 15px;
+    }
+
+    .ar-product-grid-state {
+        min-height: 280px;
+
+        padding: 30px 15px;
+
+        border-radius: 14px;
+    }
+
+    .ar-product-state-icon {
+        width: 75px;
+        height: 75px;
+    }
+
+    .ar-product-state-icon svg {
+        width: 35px;
+        height: 35px;
+    }
+
+    .ar-product-grid-state h3 {
+        font-size: 19px;
+    }
+
+    .ar-product-grid-state p {
+        font-size: 12px;
+    }
+}
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .ar-product-state-icon {
+        animation: none;
+    }
+}

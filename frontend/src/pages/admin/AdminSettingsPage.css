@@ -1,0 +1,11 @@
+.ar-admin-settings{color:#f8fafc;min-width:0;padding:clamp(12px,2vw,28px);animation:ar-as-enter .35s ease both}
+.ar-as-back,.ar-as-header>span{display:inline-flex;align-items:center;gap:8px;color:#a78bfa;font-size:13px;font-weight:600}
+.ar-as-header{margin:24px 0}.ar-as-header>span{letter-spacing:.12em}.ar-as-header h1{font-family:var(--font-heading);font-size:clamp(2rem,4vw,3.5rem);margin:12px 0;line-height:1.15}.ar-as-header h1 em{font-style:normal;color:#a78bfa}.ar-as-header p{color:#a1a1b5}
+.ar-as-nav{display:flex;flex-wrap:wrap;gap:10px;padding:10px;border:1px solid #8b5cf633;border-radius:16px;background:#141420;margin-bottom:24px}
+.ar-as-nav button{display:flex;align-items:center;justify-content:center;gap:10px;flex:1;min-width:0;padding:14px 18px;border:1px solid transparent;border-radius:10px;background:transparent;color:#a1a1b5;font:inherit;font-weight:600;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.ar-as-nav button:hover{background:#242438;color:#f8fafc}.ar-as-nav button[aria-pressed=true]{background:#382451;border-color:#8b5cf666;color:#e9d5ff}.ar-as-nav button:focus-visible,.ar-as-back:focus-visible{outline:2px solid #a78bfa;outline-offset:3px}
+.ar-as-panel{min-width:0}.ar-as-panel .ar-edit-profile,.ar-as-panel .ar-security{padding:0;min-height:0;background:none}.ar-as-panel .container{padding:0;width:100%;max-width:none}.ar-as-panel .ar-edit-back,.ar-as-panel .ar-security-back,.ar-as-panel .ar-security-tips a{display:none}.ar-as-panel .ar-edit-profile header,.ar-as-panel .ar-security header{margin:0 0 24px}.ar-as-panel .ar-edit-profile header h1,.ar-as-panel .ar-security header h1{font-size:clamp(1.5rem,3vw,2rem)}
+@media(max-width:1100px){.ar-as-panel .ar-edit-grid,.ar-as-panel .ar-security-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.ar-admin-settings{padding:8px}.ar-as-nav{flex-direction:column}.ar-as-nav button{justify-content:flex-start}.ar-as-panel .ar-edit-card,.ar-as-panel .ar-security-card{padding:18px}}
+@keyframes ar-as-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.ar-admin-settings{animation:none}.ar-as-nav button{transition:none}}

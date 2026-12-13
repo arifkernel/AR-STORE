@@ -1,0 +1,367 @@
+
+/* ========================================
+   AR STORE — PRODUCT PAGINATION
+======================================== */
+
+.ar-product-pagination {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 22px;
+
+    width: 100%;
+
+    margin-top: 40px;
+    padding: 30px 0 10px;
+
+    border-top: 1px solid
+        rgba(255, 255, 255, 0.07);
+}
+
+/* ========================================
+   PRODUCT COUNT INFORMATION
+======================================== */
+
+.ar-pagination-info {
+    color: var(--text-muted);
+
+    font-family: var(--font-primary);
+    font-size: 13px;
+
+    line-height: 1.6;
+    text-align: center;
+}
+
+.ar-pagination-info strong {
+    color: var(--text-primary);
+
+    font-weight: 600;
+}
+
+/* ========================================
+   PAGINATION CONTROLS
+======================================== */
+
+.ar-pagination-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+.ar-pagination-numbers {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+}
+
+/* ========================================
+   PAGINATION BUTTONS
+======================================== */
+
+.ar-pagination-button {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-width: 44px;
+    min-height: 44px;
+
+    padding: 10px 13px;
+
+    color: var(--text-secondary);
+
+    background: #141420;
+
+    border: 1px solid
+        rgba(255, 255, 255, 0.08);
+
+    border-radius: 10px;
+
+    font-family: var(--font-primary);
+    font-size: 13px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition:
+        color 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+
+.ar-pagination-button svg {
+    flex-shrink: 0;
+}
+
+.ar-pagination-button:hover:not(:disabled) {
+    color: #ffffff;
+
+    background: rgba(139, 92, 246, 0.15);
+
+    border-color:
+        rgba(139, 92, 246, 0.6);
+
+    box-shadow:
+        0 0 18px rgba(139, 92, 246, 0.15);
+
+    transform: translateY(-2px);
+}
+
+.ar-pagination-button:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+/* ========================================
+   ACTIVE PAGE BUTTON
+======================================== */
+
+.ar-pagination-number.active {
+    color: #ffffff;
+
+    background: linear-gradient(
+        135deg,
+        #7c3aed,
+        #9333ea
+    );
+
+    border-color:
+        rgba(167, 139, 250, 0.6);
+
+    font-weight: 700;
+
+    box-shadow:
+        0 5px 20px rgba(139, 92, 246, 0.3);
+}
+
+.ar-pagination-number.active:hover:not(:disabled) {
+    background: linear-gradient(
+        135deg,
+        #8b5cf6,
+        #a855f7
+    );
+
+    transform: none;
+}
+
+/* ========================================
+   PREVIOUS AND NEXT BUTTONS
+======================================== */
+
+.ar-pagination-direction {
+    padding: 10px 16px;
+
+    color: #c4b5fd;
+
+    background: rgba(139, 92, 246, 0.06);
+
+    border-color:
+        rgba(139, 92, 246, 0.25);
+}
+
+.ar-pagination-edge {
+    color: #a78bfa;
+}
+
+/* ========================================
+   DISABLED BUTTONS
+======================================== */
+
+.ar-pagination-button:disabled {
+    opacity: 0.35;
+
+    cursor: not-allowed;
+
+    box-shadow: none;
+
+    transform: none;
+}
+
+/* ========================================
+   PAGINATION ELLIPSIS
+======================================== */
+
+.ar-pagination-dots {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 24px;
+
+    color: var(--text-muted);
+
+    font-size: 15px;
+    font-weight: 600;
+
+    user-select: none;
+}
+
+/* ========================================
+   MOBILE PAGE INDICATOR
+======================================== */
+
+.ar-pagination-mobile-info {
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    min-height: 40px;
+
+    padding: 10px 14px;
+
+    color: var(--text-muted);
+
+    background: #141420;
+
+    border: 1px solid
+        rgba(139, 92, 246, 0.2);
+
+    border-radius: 9px;
+
+    font-size: 12px;
+
+    white-space: nowrap;
+}
+
+.ar-pagination-mobile-info strong {
+    color: #c4b5fd;
+
+    font-weight: 600;
+}
+
+/* ========================================
+   KEYBOARD ACCESSIBILITY
+======================================== */
+
+.ar-pagination-button:focus-visible {
+    outline: 2px solid #c4b5fd;
+    outline-offset: 3px;
+}
+
+/* ========================================
+   TABLET RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1024px) {
+    .ar-product-pagination {
+        margin-top: 35px;
+    }
+
+    .ar-pagination-controls,
+    .ar-pagination-numbers {
+        gap: 6px;
+    }
+
+    .ar-pagination-button {
+        min-width: 40px;
+        min-height: 40px;
+
+        padding: 9px 11px;
+
+        font-size: 12px;
+    }
+
+    .ar-pagination-direction {
+        padding: 9px 13px;
+    }
+}
+
+/* ========================================
+   MOBILE RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 768px) {
+    .ar-product-pagination {
+        gap: 18px;
+
+        margin-top: 30px;
+        padding-top: 24px;
+    }
+
+    .ar-pagination-info {
+        font-size: 12px;
+    }
+
+    .ar-pagination-edge {
+        display: none;
+    }
+
+    .ar-pagination-direction span {
+        display: none;
+    }
+
+    .ar-pagination-button {
+        min-width: 38px;
+        min-height: 38px;
+
+        padding: 8px 10px;
+
+        border-radius: 8px;
+    }
+}
+
+/* ========================================
+   SMALL MOBILE DEVICES
+======================================== */
+
+@media (max-width: 480px) {
+    .ar-product-pagination {
+        margin-top: 25px;
+        padding-top: 20px;
+    }
+
+    .ar-pagination-numbers {
+        display: none;
+    }
+
+    .ar-pagination-mobile-info {
+        display: inline-flex;
+    }
+
+    .ar-pagination-controls {
+        gap: 12px;
+    }
+
+    .ar-pagination-direction {
+        width: 42px;
+        height: 42px;
+
+        padding: 10px;
+    }
+
+    .ar-pagination-info {
+        font-size: 11px;
+    }
+}
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .ar-pagination-button {
+        transition: none;
+    }
+
+    .ar-pagination-button:hover:not(:disabled),
+    .ar-pagination-button:active:not(:disabled) {
+        transform: none;
+    }
+}

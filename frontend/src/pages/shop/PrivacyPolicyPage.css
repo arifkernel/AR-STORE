@@ -1,0 +1,26 @@
+.ar-privacy-page{min-height:80vh;padding:64px 0 90px;background:radial-gradient(ellipse at 50% 0,rgba(139,92,246,.12),transparent 48%),var(--bg-primary,#08090f);color:var(--text-primary,#f8fafc)}
+.ar-privacy-inner{max-width:1180px;margin:auto}
+.ar-privacy-hero{text-align:center;margin:0 auto 48px;max-width:720px}
+.ar-privacy-kicker{display:inline-flex;align-items:center;gap:8px;color:#a78bfa;font-size:12px;font-weight:700;letter-spacing:2px;padding:9px 16px;border:1px solid rgba(139,92,246,.3);border-radius:99px;background:rgba(139,92,246,.08)}
+.ar-privacy-hero h1{font-size:clamp(2.5rem,6vw,4.5rem);margin:18px 0 12px;letter-spacing:-.045em}
+.ar-privacy-hero h1 span{background:linear-gradient(135deg,#a78bfa,#d946ef);background-clip:text;-webkit-background-clip:text;color:transparent}
+.ar-privacy-hero p{font-size:1.05rem;color:#a1a1b5;margin-bottom:12px}
+.ar-privacy-hero small{color:#a1a1b5;font-size:12px}
+.ar-privacy-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:start}
+.ar-privacy-nav,.ar-privacy-card,.ar-privacy-support{background:var(--bg-surface,#141420);border:1px solid rgba(139,92,246,.18);border-radius:18px;padding:24px}
+.ar-privacy-nav{position:sticky;top:calc(var(--navbar-height,80px) + 24px)}
+.ar-privacy-nav h2{font-size:17px;margin:0 0 15px}
+.ar-privacy-nav a{display:block;padding:10px 8px;color:#a1a1b5;font-size:13px;text-decoration:none;border-radius:8px;transition:background .2s,color .2s}
+.ar-privacy-nav a:hover,.ar-privacy-nav a:focus-visible{background:rgba(139,92,246,.12);color:#c4b5fd}
+.ar-privacy-content{display:grid;gap:16px;min-width:0}
+.ar-privacy-card{display:flex;align-items:flex-start;gap:18px;scroll-margin-top:calc(var(--navbar-height,80px) + 24px);transition:border-color .25s,box-shadow .25s}
+.ar-privacy-card:hover{border-color:rgba(139,92,246,.5);box-shadow:0 8px 32px rgba(139,92,246,.07)}
+.ar-privacy-icon{display:grid;place-items:center;flex:0 0 48px;height:48px;background:rgba(139,92,246,.13);color:#a78bfa;border-radius:13px}
+.ar-privacy-card h2,.ar-privacy-support h2{font-size:1.2rem;margin:0 0 10px}
+.ar-privacy-card p,.ar-privacy-support p{font-size:.94rem;line-height:1.8;color:#b4b4c8;margin:0;overflow-wrap:anywhere}
+.ar-privacy-support{background:linear-gradient(135deg,rgba(139,92,246,.14),rgba(217,70,239,.06)),#141420}
+.ar-privacy-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.ar-privacy-actions a{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+@media(max-width:850px){.ar-privacy-layout{grid-template-columns:1fr}.ar-privacy-nav{position:static}.ar-privacy-page{padding:40px 0 60px}}
+@media(max-width:480px){.ar-privacy-card,.ar-privacy-nav,.ar-privacy-support{padding:18px}.ar-privacy-card{flex-direction:column;gap:12px}.ar-privacy-actions a{width:100%}.ar-privacy-hero{margin-bottom:30px}}
+@media(prefers-reduced-motion:reduce){.ar-privacy-page *{transition:none!important;animation:none!important}}

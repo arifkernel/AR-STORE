@@ -1,0 +1,1001 @@
+
+/* ========================================
+   AR STORE — GLOBAL SEARCH OVERLAY
+======================================== */
+
+.ar-search-root {
+    position: fixed;
+    inset: 0;
+
+    z-index: 2100;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+
+    padding: 8vh 20px 20px;
+
+    isolation: isolate;
+}
+
+/* ========================================
+   BACKDROP
+======================================== */
+
+.ar-search-backdrop {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.75);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* ========================================
+   SEARCH DIALOG
+======================================== */
+
+.ar-search-dialog {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    max-width: 680px;
+
+    max-height: 84vh;
+    max-height: 84dvh;
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+    background: linear-gradient(
+        145deg,
+        #191124,
+        #10101c 45%,
+        #14101f
+    );
+
+    border: 1px solid rgba(192, 132, 252, 0.6);
+    border-radius: 24px;
+
+    box-shadow:
+        0 0 40px rgba(139, 92, 246, 0.18),
+        0 25px 100px rgba(0, 0, 0, 0.65);
+
+    outline: none;
+}
+
+/* ========================================
+   DECORATIVE GLOW
+======================================== */
+
+.ar-search-glow {
+    position: absolute;
+
+    top: -180px;
+    right: -100px;
+
+    width: 350px;
+    height: 350px;
+
+    background: rgba(139, 92, 246, 0.15);
+
+    border-radius: 50%;
+
+    filter: blur(90px);
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+/* ========================================
+   SEARCH HEADER
+======================================== */
+
+.ar-search-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+
+    padding: 24px 24px 20px;
+
+    flex-shrink: 0;
+}
+
+.ar-search-heading {
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    min-width: 0;
+}
+
+.ar-search-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    flex-shrink: 0;
+
+    color: #e9d5ff;
+
+    background: linear-gradient(
+        135deg,
+        rgba(139, 92, 246, 0.35),
+        rgba(217, 70, 239, 0.12)
+    );
+
+    border: 1px solid rgba(192, 132, 252, 0.35);
+    border-radius: 13px;
+
+    box-shadow:
+        0 0 18px rgba(139, 92, 246, 0.15);
+}
+
+.ar-search-heading h2 {
+    margin: 0;
+
+    font-family: var(--font-heading);
+    font-size: 21px;
+    font-weight: 700;
+
+    color: var(--text-primary);
+}
+
+.ar-search-heading p {
+    margin-top: 4px;
+
+    font-size: 12px;
+
+    color: var(--text-secondary);
+}
+
+/* ========================================
+   CLOSE BUTTON
+======================================== */
+
+.ar-search-close,
+.ar-search-clear {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    flex-shrink: 0;
+
+    color: #c4b5fd;
+
+    background: transparent;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.ar-search-close:hover,
+.ar-search-clear:hover {
+    color: #ffffff;
+
+    background: rgba(139, 92, 246, 0.12);
+}
+
+.ar-search-close:hover {
+    transform: rotate(90deg);
+}
+
+/* ========================================
+   PREMIUM SEARCH INPUT
+======================================== */
+
+.ar-search-input-wrapper {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    min-height: 58px;
+
+    margin-inline: 24px;
+
+    padding: 8px 15px;
+
+    flex-shrink: 0;
+
+    background: rgba(139, 92, 246, 0.07);
+
+    border: 1px solid rgba(167, 139, 250, 0.5);
+    border-radius: 13px;
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.ar-search-input-wrapper:focus-within {
+    border-color: #a78bfa;
+
+    box-shadow:
+        0 0 22px rgba(139, 92, 246, 0.18),
+        inset 0 0 12px rgba(139, 92, 246, 0.04);
+}
+
+.ar-search-input-icon {
+    flex-shrink: 0;
+
+    color: #c084fc;
+}
+
+.ar-search-input {
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 6px 0;
+
+    font-family: var(--font-primary);
+    font-size: 14px;
+
+    color: var(--text-primary);
+
+    background: transparent;
+
+    border: none;
+    outline: none;
+}
+
+.ar-search-input:focus-visible {
+    outline: none;
+}
+
+.ar-search-input::placeholder {
+    color: var(--text-muted);
+}
+
+.ar-search-input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+}
+
+/* ========================================
+   SCROLLABLE SEARCH CONTENT
+======================================== */
+
+.ar-search-content {
+    flex: 1;
+
+    min-height: 0;
+
+    padding: 22px 24px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    overscroll-behavior: contain;
+
+    scrollbar-width: thin;
+    scrollbar-color: #553080 transparent;
+}
+
+.ar-search-content::-webkit-scrollbar {
+    width: 5px;
+}
+
+.ar-search-content::-webkit-scrollbar-thumb {
+    background: #553080;
+
+    border-radius: 10px;
+}
+
+/* ========================================
+   SECTION HEADINGS
+======================================== */
+
+.ar-search-section-heading {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    margin-bottom: 16px;
+
+    color: #c4b5fd;
+}
+
+.ar-search-section-heading h3 {
+    margin: 0;
+
+    font-family: var(--font-primary);
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+
+    color: #c4b5fd;
+}
+
+.ar-search-results-heading {
+    justify-content: space-between;
+}
+
+.ar-search-results-heading > span {
+    font-size: 11px;
+
+    color: var(--text-secondary);
+}
+
+/* ========================================
+   POPULAR SEARCHES
+======================================== */
+
+.ar-popular-search-grid {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 10px;
+}
+
+.ar-popular-search-tag {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    min-height: 36px;
+
+    padding: 9px 12px;
+
+    font-size: 12px;
+
+    color: #ddd6fe;
+
+    background: rgba(139, 92, 246, 0.06);
+
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    border-radius: 9px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.ar-popular-search-tag svg {
+    color: #a78bfa;
+}
+
+.ar-popular-search-tag:hover {
+    background: rgba(139, 92, 246, 0.15);
+
+    border-color: #8b5cf6;
+
+    transform: translateY(-2px);
+}
+
+/* ========================================
+   SEARCH TIP
+======================================== */
+
+.ar-search-tip {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 25px;
+
+    padding: 15px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(139, 92, 246, 0.08),
+        rgba(217, 70, 239, 0.03)
+    );
+
+    border: 1px solid rgba(139, 92, 246, 0.12);
+    border-radius: 12px;
+}
+
+.ar-search-tip svg {
+    flex-shrink: 0;
+
+    color: #c084fc;
+}
+
+.ar-search-tip p {
+    font-size: 12px;
+    line-height: 1.7;
+
+    color: var(--text-secondary);
+}
+
+/* ========================================
+   PRODUCT SEARCH RESULTS
+======================================== */
+
+.ar-search-results {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+.ar-search-results[hidden] {
+    display: none;
+}
+
+.ar-search-result {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    min-width: 0;
+
+    padding: 12px;
+
+    background: rgba(255, 255, 255, 0.025);
+
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 13px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.ar-search-result:hover,
+.ar-search-result-active {
+    background: linear-gradient(
+        110deg,
+        rgba(126, 34, 206, 0.2),
+        rgba(139, 92, 246, 0.06)
+    );
+
+    border-color: rgba(168, 85, 247, 0.65);
+
+    box-shadow:
+        0 0 15px rgba(139, 92, 246, 0.1);
+}
+
+/* ========================================
+   PRODUCT IMAGE
+======================================== */
+
+.ar-search-product-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 68px;
+    height: 68px;
+
+    flex-shrink: 0;
+
+    overflow: hidden;
+
+    color: #c084fc;
+
+    background: #211a30;
+
+    border: 1px solid rgba(139, 92, 246, 0.12);
+    border-radius: 11px;
+}
+
+.ar-search-product-image img {
+    width: 100%;
+    height: 100%;
+
+    padding: 4px;
+
+    object-fit: contain;
+}
+
+/* ========================================
+   PRODUCT INFORMATION
+======================================== */
+
+.ar-search-product-info {
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+.ar-search-product-info h4 {
+    overflow: hidden;
+
+    margin: 0;
+
+    font-family: var(--font-primary);
+    font-size: 14px;
+    font-weight: 600;
+
+    color: var(--text-primary);
+
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.ar-search-product-category {
+    overflow: hidden;
+
+    font-size: 11px;
+
+    color: var(--text-secondary);
+
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* ========================================
+   PRODUCT PRICING
+======================================== */
+
+.ar-search-product-pricing {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+.ar-search-product-pricing strong {
+    font-family: var(--font-heading);
+    font-size: 16px;
+    font-weight: 700;
+
+    color: #c084fc;
+}
+
+.ar-search-product-pricing del {
+    font-size: 11px;
+
+    color: var(--text-muted);
+}
+
+.ar-search-out-of-stock {
+    padding: 3px 6px;
+
+    font-size: 9px;
+    font-weight: 600;
+
+    color: #fca5a5;
+
+    background: rgba(239, 68, 68, 0.12);
+
+    border-radius: 5px;
+}
+
+.ar-search-result-arrow {
+    flex-shrink: 0;
+
+    color: #a78bfa;
+
+    transition: transform 0.2s ease;
+}
+
+.ar-search-result:hover .ar-search-result-arrow {
+    transform: translate(2px, -2px);
+}
+
+/* ========================================
+   VIEW ALL RESULTS BUTTON
+======================================== */
+
+.ar-search-view-all {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    width: 100%;
+    min-height: 45px;
+
+    margin-top: 18px;
+
+    padding: 12px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    color: #ffffff;
+
+    background: linear-gradient(
+        110deg,
+        #6d28d9,
+        #9333ea,
+        #7c3aed
+    );
+
+    background-size: 200% 100%;
+
+    border: 1px solid #a855f7;
+    border-radius: 11px;
+
+    box-shadow:
+        0 0 18px rgba(139, 92, 246, 0.2);
+
+    cursor: pointer;
+
+    animation: arSearchGradient
+        5s ease infinite;
+
+    transition: box-shadow 0.2s ease;
+}
+
+.ar-search-view-all:hover {
+    box-shadow:
+        0 0 25px rgba(139, 92, 246, 0.45);
+}
+
+@keyframes arSearchGradient {
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+/* ========================================
+   EMPTY AND ERROR STATES
+======================================== */
+
+.ar-search-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    min-height: 210px;
+
+    padding: 25px 15px;
+
+    text-align: center;
+}
+
+.ar-search-empty > svg {
+    color: #a78bfa;
+
+    filter: drop-shadow(
+        0 0 12px rgba(139, 92, 246, 0.3)
+    );
+}
+
+.ar-search-empty h3 {
+    font-size: 17px;
+    font-weight: 600;
+
+    color: var(--text-primary);
+}
+
+.ar-search-empty p {
+    max-width: 340px;
+
+    font-size: 12px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+
+    color: var(--text-secondary);
+}
+
+.ar-search-error > svg {
+    color: #fb7185;
+}
+
+.ar-search-retry {
+    margin-top: 6px;
+
+    padding: 10px 20px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    color: #ddd6fe;
+
+    background: rgba(139, 92, 246, 0.1);
+
+    border: 1px solid rgba(139, 92, 246, 0.4);
+    border-radius: 9px;
+
+    cursor: pointer;
+}
+
+.ar-search-retry:hover {
+    background: rgba(139, 92, 246, 0.2);
+}
+
+/* ========================================
+   SEARCH SKELETONS
+======================================== */
+
+.ar-search-skeleton-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+.ar-search-skeleton-item {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 12px;
+
+    background: rgba(255, 255, 255, 0.025);
+
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.ar-search-skeleton-item > .ar-skeleton {
+    flex-shrink: 0;
+}
+
+.ar-search-skeleton-info {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+/* ========================================
+   KEYBOARD SHORTCUT FOOTER
+======================================== */
+
+.ar-search-footer {
+    display: flex;
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 15px 24px;
+
+    flex-shrink: 0;
+
+    background: rgba(8, 9, 15, 0.35);
+
+    border-top: 1px solid rgba(139, 92, 246, 0.15);
+}
+
+.ar-search-shortcut {
+    display: flex;
+    align-items: center;
+
+    gap: 5px;
+
+    font-size: 10px;
+
+    color: var(--text-muted);
+}
+
+.ar-search-shortcut kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 21px;
+    height: 22px;
+
+    padding-inline: 5px;
+
+    font-family: var(--font-primary);
+    font-size: 10px;
+
+    color: #c4b5fd;
+
+    background: rgba(139, 92, 246, 0.07);
+
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    border-radius: 5px;
+}
+
+.ar-search-footer-brand {
+    margin-left: auto;
+
+    font-family: var(--font-heading);
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 0.12em;
+
+    color: #a78bfa;
+}
+
+/* ========================================
+   TABLET RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 768px) {
+    .ar-search-root {
+        padding: 5vh 14px 14px;
+    }
+
+    .ar-search-dialog {
+        max-height: 90dvh;
+
+        border-radius: 20px;
+    }
+
+    .ar-search-header {
+        padding: 20px;
+    }
+
+    .ar-search-input-wrapper {
+        margin-inline: 20px;
+    }
+
+    .ar-search-content {
+        padding: 20px;
+    }
+
+    .ar-search-footer {
+        padding: 13px 20px;
+    }
+}
+
+/* ========================================
+   MOBILE RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 480px) {
+    .ar-search-root {
+        padding: 12px 8px;
+    }
+
+    .ar-search-dialog {
+        max-height: calc(100dvh - 24px);
+
+        border-radius: 17px;
+    }
+
+    .ar-search-header {
+        gap: 8px;
+
+        padding: 16px 14px;
+    }
+
+    .ar-search-heading {
+        gap: 10px;
+    }
+
+    .ar-search-heading-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .ar-search-heading h2 {
+        font-size: 17px;
+    }
+
+    .ar-search-heading p {
+        font-size: 10px;
+    }
+
+    .ar-search-input-wrapper {
+        gap: 8px;
+
+        min-height: 50px;
+
+        margin-inline: 14px;
+
+        padding-inline: 10px;
+    }
+
+    .ar-search-input {
+        font-size: 16px;
+    }
+
+    .ar-search-input::placeholder {
+        font-size: 12px;
+    }
+
+    .ar-search-input-icon {
+        width: 19px;
+    }
+
+    .ar-search-content {
+        padding: 18px 14px;
+    }
+
+    .ar-search-result {
+        gap: 10px;
+
+        padding: 10px;
+    }
+
+    .ar-search-product-image {
+        width: 54px;
+        height: 54px;
+    }
+
+    .ar-search-product-info h4 {
+        font-size: 12px;
+    }
+
+    .ar-search-product-category {
+        font-size: 10px;
+    }
+
+    .ar-search-product-pricing strong {
+        font-size: 14px;
+    }
+
+    .ar-search-result-arrow {
+        width: 15px;
+    }
+
+    .ar-search-footer {
+        justify-content: center;
+
+        padding: 12px;
+    }
+
+    .ar-search-shortcut {
+        display: none;
+    }
+
+    .ar-search-footer-brand {
+        margin-left: 0;
+    }
+}
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .ar-search-dialog *,
+    .ar-search-dialog *::before,
+    .ar-search-dialog *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .ar-search-close:hover,
+    .ar-popular-search-tag:hover,
+    .ar-search-result:hover .ar-search-result-arrow {
+        transform: none;
+    }
+}

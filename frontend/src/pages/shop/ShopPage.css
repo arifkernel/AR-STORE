@@ -1,0 +1,227 @@
+
+/* ========================================
+   AR STORE — SHOP PAGE
+======================================== */
+
+.ar-shop-page {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+
+    background: var(--bg-primary);
+}
+
+/* ========================================
+   PRODUCT CATALOGUE SECTION
+======================================== */
+
+.ar-shop-catalogue {
+    position: relative;
+
+    padding-top: 65px;
+    padding-bottom: 80px;
+
+    scroll-margin-top:
+        calc(var(--navbar-height) + 20px);
+
+    background: radial-gradient(
+        ellipse at top right,
+        rgba(139, 92, 246, 0.06),
+        transparent 50%
+    );
+}
+
+/* ========================================
+   CATALOGUE HEADER
+======================================== */
+
+.ar-shop-catalogue-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 24px;
+
+    margin-bottom: 30px;
+}
+
+.ar-shop-heading-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.ar-shop-section-badge {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 16px;
+    padding: 8px 14px;
+
+    color: #c4b5fd;
+
+    background: rgba(139, 92, 246, 0.1);
+
+    border: 1px solid
+        rgba(139, 92, 246, 0.25);
+
+    border-radius: 50px;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    letter-spacing: 1.5px;
+}
+
+.ar-shop-catalogue-header .section-title {
+    margin-bottom: 12px;
+
+    text-align: left;
+
+    font-size: clamp(28px, 4vw, 48px);
+}
+
+.ar-shop-catalogue-header .section-description {
+    max-width: 650px;
+
+    margin: 0;
+
+    text-align: left;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* ========================================
+   COLLECTION ICON
+======================================== */
+
+.ar-shop-collection-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 85px;
+    height: 85px;
+
+    color: #a78bfa;
+
+    background: linear-gradient(
+        145deg,
+        rgba(139, 92, 246, 0.15),
+        rgba(217, 70, 239, 0.05)
+    );
+
+    border: 1px solid
+        rgba(139, 92, 246, 0.25);
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 0 30px rgba(139, 92, 246, 0.1);
+
+    animation: arShopIconFloat
+        4s ease-in-out infinite;
+}
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+@keyframes arShopIconFloat {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+/* ========================================
+   TABLET RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1024px) {
+    .ar-shop-catalogue {
+        padding-top: 50px;
+        padding-bottom: 60px;
+    }
+
+    .ar-shop-collection-icon {
+        width: 70px;
+        height: 70px;
+    }
+}
+
+/* ========================================
+   MOBILE RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 768px) {
+    .ar-shop-catalogue {
+        padding-top: 35px;
+        padding-bottom: 45px;
+    }
+
+    .ar-shop-catalogue-header {
+        gap: 15px;
+
+        margin-bottom: 22px;
+    }
+
+    .ar-shop-section-badge {
+        font-size: 9px;
+
+        letter-spacing: 1px;
+
+        margin-bottom: 12px;
+    }
+
+    .ar-shop-catalogue-header .section-description {
+        font-size: 12px;
+    }
+
+    .ar-shop-collection-icon {
+        width: 55px;
+        height: 55px;
+
+        border-radius: 15px;
+    }
+
+    .ar-shop-collection-icon svg {
+        width: 26px;
+        height: 26px;
+    }
+}
+
+@media (max-width: 480px) {
+    .ar-shop-collection-icon {
+        display: none;
+    }
+
+    .ar-shop-catalogue-header .section-title {
+        font-size: 28px;
+    }
+
+    .ar-shop-catalogue {
+        padding-top: 28px;
+        padding-bottom: 35px;
+    }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .ar-shop-collection-icon {
+        animation: none;
+    }
+}

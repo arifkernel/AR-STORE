@@ -1,0 +1,942 @@
+
+/* ========================================
+   AR STORE — PREMIUM PRODUCT CARD
+======================================== */
+
+.ar-product-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+
+    background: linear-gradient(
+        145deg,
+        #171722,
+        #10111b
+    );
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+}
+
+.ar-product-card:hover {
+    border-color: rgba(139, 92, 246, 0.65);
+
+    box-shadow:
+        0 15px 45px rgba(0, 0, 0, 0.35),
+        0 0 25px rgba(139, 92, 246, 0.12);
+}
+
+/* ========================================
+   PRODUCT IMAGE SECTION
+======================================== */
+
+.ar-product-image-wrapper {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 1.1;
+
+    background: radial-gradient(
+        ellipse at center,
+        #211a35,
+        #10111b 75%
+    );
+
+    overflow: hidden;
+    isolation: isolate;
+
+    border-bottom: 1px solid
+        rgba(255, 255, 255, 0.06);
+}
+
+.ar-product-image-glow {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 85%;
+    aspect-ratio: 1;
+
+    background: radial-gradient(
+        circle,
+        rgba(139, 92, 246, 0.18),
+        transparent 70%
+    );
+
+    transform: translate(-50%, -50%);
+
+    opacity: 0.5;
+
+    pointer-events: none;
+
+    transition: opacity 0.4s ease;
+}
+
+.ar-product-card:hover .ar-product-image-glow {
+    opacity: 1;
+}
+
+.ar-product-image-link {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 25px;
+
+    overflow: hidden;
+}
+
+.ar-product-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    filter: drop-shadow(
+        0 10px 18px rgba(0, 0, 0, 0.3)
+    );
+
+    transition: transform 0.5s
+        cubic-bezier(0.22, 1, 0.36, 1);
+
+    user-select: none;
+}
+
+.ar-product-card:hover .ar-product-image {
+    transform: scale(1.08);
+}
+
+/* ========================================
+   IMAGE FALLBACK
+======================================== */
+
+.ar-product-image-fallback {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    width: 100%;
+    height: 100%;
+
+    color: #8b5cf6;
+}
+
+.ar-product-image-fallback span {
+    font-size: 11px;
+
+    color: var(--text-muted);
+}
+
+/* ========================================
+   DISCOUNT AND FEATURED BADGES
+======================================== */
+
+.ar-product-badges {
+    position: absolute;
+
+    top: 14px;
+    left: 14px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 7px;
+
+    z-index: 3;
+
+    pointer-events: none;
+}
+
+.ar-product-discount,
+.ar-product-featured {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 5px;
+
+    padding: 6px 10px;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 0.03em;
+
+    border-radius: 7px;
+}
+
+.ar-product-discount {
+    color: #86efac;
+
+    background: rgba(20, 83, 45, 0.9);
+
+    border: 1px solid
+        rgba(34, 197, 94, 0.3);
+}
+
+.ar-product-featured {
+    color: #ddd6fe;
+
+    background: rgba(76, 29, 149, 0.9);
+
+    border: 1px solid
+        rgba(167, 139, 250, 0.3);
+}
+
+/* ========================================
+   WISHLIST BUTTON
+======================================== */
+
+.ar-product-wishlist {
+    position: absolute;
+
+    top: 13px;
+    right: 13px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 39px;
+    height: 39px;
+
+    padding: 0;
+
+    z-index: 4;
+
+    color: #c4b5fd;
+
+    background: rgba(15, 15, 25, 0.8);
+
+    backdrop-filter: blur(12px);
+
+    border: 1px solid
+        rgba(167, 139, 250, 0.25);
+
+    border-radius: 11px;
+
+    cursor: pointer;
+
+    transition:
+        color 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.ar-product-wishlist:hover:not(:disabled) {
+    color: #f472b6;
+
+    background: rgba(236, 72, 153, 0.12);
+
+    border-color: rgba(236, 72, 153, 0.5);
+
+    transform: scale(1.08);
+}
+
+.ar-product-wishlist.active {
+    color: #f472b6;
+
+    background: rgba(236, 72, 153, 0.15);
+
+    border-color: rgba(236, 72, 153, 0.4);
+}
+
+.ar-product-wishlist:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   QUICK VIEW
+======================================== */
+
+.ar-product-quick-view {
+    position: absolute;
+
+    bottom: 12px;
+    left: 50%;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 9px 16px;
+
+    z-index: 3;
+
+    color: #ffffff;
+
+    background: rgba(15, 15, 25, 0.85);
+
+    backdrop-filter: blur(15px);
+
+    border: 1px solid
+        rgba(139, 92, 246, 0.4);
+
+    border-radius: 9px;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    white-space: nowrap;
+    text-decoration: none;
+
+    opacity: 0;
+
+    transform: translate(-50%, 15px);
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease,
+        background 0.3s ease;
+}
+
+.ar-product-card:hover .ar-product-quick-view,
+.ar-product-card:focus-within .ar-product-quick-view {
+    opacity: 1;
+
+    transform: translate(-50%, 0);
+
+    pointer-events: auto;
+}
+
+.ar-product-quick-view:hover {
+    color: #ffffff;
+    background: #7c3aed;
+}
+
+/* ========================================
+   PRODUCT INFORMATION
+======================================== */
+
+.ar-product-content {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    gap: 11px;
+
+    padding: 18px;
+}
+
+.ar-product-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 8px;
+}
+
+.ar-product-brand {
+    min-width: 0;
+
+    color: #a78bfa;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ar-product-category {
+    max-width: 55%;
+
+    padding: 4px 8px;
+
+    color: var(--text-muted);
+
+    background: rgba(255, 255, 255, 0.04);
+
+    border-radius: 5px;
+
+    font-size: 9px;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ========================================
+   PRODUCT NAME
+======================================== */
+
+.ar-product-name {
+    display: block;
+
+    color: #f8fafc;
+
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+}
+
+.ar-product-name:hover {
+    color: #c4b5fd;
+}
+
+.ar-product-name h3 {
+    display: -webkit-box;
+
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+
+    overflow: hidden;
+
+    min-height: 44px;
+
+    margin: 0;
+
+    font-family: var(--font-heading);
+    font-size: 16px;
+    font-weight: 600;
+
+    line-height: 1.4;
+
+    color: inherit;
+
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   RATINGS AND REVIEWS
+======================================== */
+
+.ar-product-rating {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 7px;
+
+    min-height: 20px;
+}
+
+.ar-product-stars {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 2px;
+}
+
+.ar-product-stars .filled {
+    color: #fbbf24;
+}
+
+.ar-product-stars .empty {
+    color: #555568;
+}
+
+.ar-product-rating-value {
+    color: #f8fafc;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ar-product-review-count {
+    color: var(--text-muted);
+
+    font-size: 11px;
+}
+
+/* ========================================
+   PRODUCT PRICING
+======================================== */
+
+.ar-product-pricing {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: 3px;
+}
+
+.ar-product-price {
+    color: #f8fafc;
+
+    font-family: var(--font-heading);
+    font-size: clamp(19px, 1.7vw, 25px);
+    font-weight: 700;
+
+    letter-spacing: -0.04em;
+}
+
+.ar-product-original-price {
+    color: #85859b;
+
+    font-size: 12px;
+
+    text-decoration: line-through;
+}
+
+.ar-product-savings {
+    color: #4ade80;
+
+    font-size: 11px;
+    font-weight: 500;
+}
+
+/* ========================================
+   STOCK STATUS
+======================================== */
+
+.ar-product-stock {
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    margin-top: auto;
+    padding-top: 5px;
+
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.ar-product-stock-dot {
+    width: 7px;
+    height: 7px;
+
+    flex-shrink: 0;
+
+    background: currentColor;
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 8px currentColor;
+}
+
+.ar-product-stock.in-stock {
+    color: #4ade80;
+}
+
+.ar-product-stock.low-stock {
+    color: #fbbf24;
+}
+
+.ar-product-stock.out-of-stock {
+    color: #f87171;
+}
+
+/* ========================================
+   PRODUCT ACTION BUTTONS
+======================================== */
+
+.ar-product-actions {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 9px;
+
+    margin-top: 5px;
+    padding-top: 14px;
+
+    border-top: 1px solid
+        rgba(255, 255, 255, 0.06);
+}
+
+.ar-product-cart-button,
+.ar-product-buy-button {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    width: 100%;
+    min-height: 43px;
+
+    padding: 11px 12px;
+
+    font-family: var(--font-primary);
+    font-size: 12px;
+    font-weight: 600;
+
+    border-radius: 9px;
+
+    overflow: hidden;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+
+.ar-product-cart-button svg,
+.ar-product-buy-button svg {
+    flex-shrink: 0;
+}
+
+/* ========================================
+   ADD TO CART
+======================================== */
+
+.ar-product-cart-button {
+    color: #c4b5fd;
+
+    background: rgba(139, 92, 246, 0.06);
+
+    border: 1px solid
+        rgba(139, 92, 246, 0.5);
+}
+
+.ar-product-cart-button:hover:not(:disabled) {
+    color: #ffffff;
+
+    background: rgba(139, 92, 246, 0.2);
+
+    border-color: #a78bfa;
+
+    box-shadow:
+        0 0 18px rgba(139, 92, 246, 0.15);
+
+    transform: translateY(-2px);
+}
+
+/* ========================================
+   BUY NOW
+======================================== */
+
+.ar-product-buy-button {
+    color: #ffffff;
+
+    background: linear-gradient(
+        135deg,
+        #7c3aed,
+        #c026d3
+    );
+
+    border: 1px solid transparent;
+
+    box-shadow:
+        0 5px 18px rgba(139, 92, 246, 0.2);
+}
+
+.ar-product-buy-button::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        110deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.25) 50%,
+        transparent 80%
+    );
+
+    transform: translateX(-120%);
+
+    transition: transform 0.6s ease;
+
+    pointer-events: none;
+}
+
+.ar-product-buy-button:hover:not(:disabled)::before {
+    transform: translateX(120%);
+}
+
+.ar-product-buy-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 25px rgba(139, 92, 246, 0.4);
+}
+
+/* ========================================
+   DISABLED BUTTONS
+======================================== */
+
+.ar-product-cart-button:disabled,
+.ar-product-buy-button:disabled {
+    opacity: 0.45;
+
+    cursor: not-allowed;
+
+    box-shadow: none;
+}
+
+/* ========================================
+   KEYBOARD ACCESSIBILITY
+======================================== */
+
+.ar-product-card button:focus-visible,
+.ar-product-card a:focus-visible {
+    outline: 2px solid #c4b5fd;
+    outline-offset: -3px;
+}
+
+/* ========================================
+   LOADING ANIMATION
+======================================== */
+
+.ar-product-spinner {
+    animation: arProductSpin 0.8s linear infinite;
+}
+
+@keyframes arProductSpin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ========================================
+   TABLET RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1024px) {
+    .ar-product-content {
+        padding: 15px;
+
+        gap: 10px;
+    }
+
+    .ar-product-name h3 {
+        font-size: 15px;
+
+        min-height: 42px;
+    }
+
+    .ar-product-image-link {
+        padding: 22px;
+    }
+}
+
+/* ========================================
+   MOBILE RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 768px) {
+    .ar-product-card {
+        border-radius: 14px;
+    }
+
+    .ar-product-content {
+        padding: 13px;
+    }
+
+    .ar-product-image-link {
+        padding: 18px;
+    }
+
+    .ar-product-price {
+        font-size: 21px;
+    }
+
+    .ar-product-quick-view {
+        display: none;
+    }
+
+    .ar-product-wishlist {
+        width: 34px;
+        height: 34px;
+
+        top: 10px;
+        right: 10px;
+    }
+
+    .ar-product-badges {
+        top: 10px;
+        left: 10px;
+    }
+}
+
+/* ========================================
+   SMALL MOBILE DEVICES
+======================================== */
+
+@media (max-width: 480px) {
+    .ar-product-content {
+        padding: 11px;
+
+        gap: 9px;
+    }
+
+    .ar-product-image-wrapper {
+        aspect-ratio: 1;
+    }
+
+    .ar-product-image-link {
+        padding: 16px;
+    }
+
+    .ar-product-name h3 {
+        font-size: 13px;
+
+        min-height: 37px;
+    }
+
+    .ar-product-brand {
+        font-size: 9px;
+    }
+
+    .ar-product-category {
+        display: none;
+    }
+
+    .ar-product-price {
+        font-size: 18px;
+    }
+
+    .ar-product-original-price {
+        font-size: 10px;
+    }
+
+    .ar-product-rating {
+        gap: 5px;
+    }
+
+    .ar-product-stars {
+        gap: 1px;
+    }
+
+    .ar-product-stars svg {
+        width: 11px;
+        height: 11px;
+    }
+
+    .ar-product-review-count {
+        font-size: 9px;
+    }
+
+    .ar-product-rating-value,
+    .ar-product-stock,
+    .ar-product-savings {
+        font-size: 10px;
+    }
+
+    .ar-product-discount,
+    .ar-product-featured {
+        padding: 5px 7px;
+
+        font-size: 8px;
+    }
+
+    .ar-product-wishlist {
+        width: 30px;
+        height: 30px;
+
+        border-radius: 8px;
+    }
+
+    .ar-product-wishlist svg {
+        width: 15px;
+        height: 15px;
+    }
+
+    .ar-product-actions {
+        gap: 7px;
+
+        padding-top: 10px;
+    }
+
+    .ar-product-cart-button,
+    .ar-product-buy-button {
+        min-height: 39px;
+
+        padding: 9px 6px;
+
+        font-size: 10px;
+
+        gap: 5px;
+    }
+
+    .ar-product-cart-button svg,
+    .ar-product-buy-button svg {
+        width: 14px;
+        height: 14px;
+    }
+}
+
+/* ========================================
+   TOUCH SCREEN OPTIMIZATION
+======================================== */
+
+@media (hover: none) {
+    .ar-product-quick-view {
+        display: none;
+    }
+
+    .ar-product-card:hover .ar-product-image {
+        transform: none;
+    }
+}
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .ar-product-card,
+    .ar-product-image,
+    .ar-product-image-glow,
+    .ar-product-wishlist,
+    .ar-product-quick-view,
+    .ar-product-cart-button,
+    .ar-product-buy-button,
+    .ar-product-buy-button::before {
+        transition: none;
+    }
+
+    .ar-product-card:hover .ar-product-image,
+    .ar-product-wishlist:hover:not(:disabled),
+    .ar-product-cart-button:hover:not(:disabled),
+    .ar-product-buy-button:hover:not(:disabled) {
+        transform: none;
+    }
+
+    .ar-product-buy-button::before {
+        display: none;
+    }
+
+    .ar-product-spinner {
+        animation: none;
+    }
+}

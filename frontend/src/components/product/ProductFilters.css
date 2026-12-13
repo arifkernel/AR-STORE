@@ -1,0 +1,979 @@
+
+/* ========================================
+   AR STORE — PREMIUM PRODUCT FILTERS
+======================================== */
+
+.ar-product-filters {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+
+    gap: 22px;
+    margin-top: 30px;
+}
+
+/* ========================================
+   SEARCH AND SORT TOOLBAR
+======================================== */
+
+.ar-filter-toolbar {
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+
+    width: 100%;
+}
+
+.ar-filter-search {
+    display: flex;
+    align-items: center;
+
+    flex: 1;
+    min-width: 0;
+
+    gap: 12px;
+
+    min-height: 52px;
+    padding: 0 16px;
+
+    color: #a78bfa;
+
+    background: #141420;
+
+    border: 1px solid
+        rgba(139, 92, 246, 0.2);
+
+    border-radius: 12px;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.ar-filter-search:focus-within {
+    border-color: #8b5cf6;
+
+    box-shadow:
+        0 0 20px rgba(139, 92, 246, 0.15);
+}
+
+.ar-filter-search > svg {
+    flex-shrink: 0;
+}
+
+.ar-filter-search input {
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 14px 0;
+
+    color: #f8fafc;
+
+    background: transparent;
+
+    border: none;
+    outline: none;
+
+    font-family: var(--font-primary);
+    font-size: 13px;
+}
+
+.ar-filter-search input::placeholder {
+    color: var(--text-muted);
+}
+
+.ar-filter-search input::-webkit-search-cancel-button {
+    display: none;
+}
+
+.ar-filter-search-clear {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 28px;
+    height: 28px;
+
+    color: var(--text-muted);
+
+    background: transparent;
+
+    border: none;
+    border-radius: 6px;
+
+    cursor: pointer;
+}
+
+.ar-filter-search-clear:hover {
+    color: #ffffff;
+
+    background: rgba(139, 92, 246, 0.15);
+}
+
+/* ========================================
+   TOOLBAR ACTIONS
+======================================== */
+
+.ar-filter-toolbar-actions {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+}
+
+/* ========================================
+   SORT DROPDOWN
+======================================== */
+
+.ar-filter-sort {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    min-width: 190px;
+}
+
+.ar-filter-sort select {
+    appearance: none;
+
+    width: 100%;
+    min-height: 52px;
+
+    padding: 12px 38px 12px 16px;
+
+    color: #e2e8f0;
+
+    background: #141420;
+
+    border: 1px solid
+        rgba(139, 92, 246, 0.2);
+
+    border-radius: 12px;
+
+    font-family: var(--font-primary);
+    font-size: 12px;
+
+    cursor: pointer;
+
+    color-scheme: dark;
+
+    transition: border-color 0.25s ease;
+}
+
+.ar-filter-sort > svg {
+    position: absolute;
+
+    right: 14px;
+
+    color: #a78bfa;
+
+    pointer-events: none;
+}
+
+.ar-filter-sort select:hover {
+    border-color: #8b5cf6;
+}
+
+/* ========================================
+   ADVANCED FILTER TOGGLE
+======================================== */
+
+.ar-filter-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    min-height: 52px;
+    padding: 12px 20px;
+
+    color: #c4b5fd;
+
+    background: rgba(139, 92, 246, 0.08);
+
+    border: 1px solid
+        rgba(139, 92, 246, 0.35);
+
+    border-radius: 12px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.ar-filter-toggle:hover,
+.ar-filter-toggle.active {
+    color: #ffffff;
+
+    background: rgba(139, 92, 246, 0.2);
+
+    border-color: #8b5cf6;
+
+    box-shadow:
+        0 0 20px rgba(139, 92, 246, 0.12);
+}
+
+.ar-filter-count {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 20px;
+    height: 20px;
+
+    padding: 0 5px;
+
+    color: #ffffff;
+
+    background: #7c3aed;
+
+    border-radius: 50px;
+
+    font-size: 10px;
+}
+
+/* ========================================
+   CATEGORY FILTER BUTTONS
+======================================== */
+
+.ar-filter-categories {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    width: 100%;
+}
+
+.ar-filter-category {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    min-height: 45px;
+    padding: 12px 18px;
+
+    color: var(--text-secondary);
+
+    background: #141420;
+
+    border: 1px solid
+        rgba(255, 255, 255, 0.08);
+
+    border-radius: 10px;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        color 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.ar-filter-category svg {
+    color: #a78bfa;
+
+    flex-shrink: 0;
+
+    transition: transform 0.25s ease;
+}
+
+.ar-filter-category:hover {
+    color: #ffffff;
+
+    background: rgba(139, 92, 246, 0.12);
+
+    border-color:
+        rgba(139, 92, 246, 0.5);
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 5px 20px rgba(139, 92, 246, 0.1);
+}
+
+.ar-filter-category:hover svg {
+    transform: scale(1.1);
+}
+
+.ar-filter-category.active {
+    color: #ffffff;
+
+    background: linear-gradient(
+        135deg,
+        #7c3aed,
+        #9333ea
+    );
+
+    border-color:
+        rgba(167, 139, 250, 0.6);
+
+    box-shadow:
+        0 5px 20px rgba(139, 92, 246, 0.3);
+}
+
+.ar-filter-category.active svg {
+    color: #ffffff;
+}
+
+/* ========================================
+   ADVANCED FILTER PANEL
+======================================== */
+
+.ar-filter-advanced {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 24px;
+
+    padding: 26px;
+
+    background: linear-gradient(
+        145deg,
+        #181725,
+        #11111c
+    );
+
+    border: 1px solid
+        rgba(139, 92, 246, 0.2);
+
+    border-radius: 16px;
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.2);
+
+    animation: arFilterReveal
+        0.3s ease-out;
+}
+
+.ar-filter-advanced-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding-bottom: 16px;
+
+    border-bottom: 1px solid
+        rgba(255, 255, 255, 0.07);
+}
+
+.ar-filter-advanced-header h3 {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin: 0;
+
+    color: #f8fafc;
+
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.ar-filter-advanced-header h3 svg {
+    color: #a78bfa;
+}
+
+.ar-filter-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+
+    color: var(--text-muted);
+
+    background: rgba(255, 255, 255, 0.04);
+
+    border: 1px solid
+        rgba(255, 255, 255, 0.08);
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition:
+        color 0.25s ease,
+        background 0.25s ease;
+}
+
+.ar-filter-close:hover {
+    color: #ffffff;
+
+    background: rgba(139, 92, 246, 0.2);
+}
+
+/* ========================================
+   ADVANCED FILTER GRID
+======================================== */
+
+.ar-filter-advanced-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.4fr)
+        minmax(0, 1fr);
+
+    align-items: start;
+
+    gap: 24px;
+}
+
+.ar-filter-group {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    gap: 12px;
+}
+
+.ar-filter-group > label {
+    color: #e2e8f0;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ar-filter-group select,
+.ar-filter-group input[type="number"] {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+
+    padding: 12px;
+
+    color: #f8fafc;
+
+    background: #0e0e18;
+
+    border: 1px solid
+        rgba(255, 255, 255, 0.1);
+
+    border-radius: 9px;
+
+    font-family: var(--font-primary);
+    font-size: 12px;
+
+    color-scheme: dark;
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.ar-filter-group select {
+    cursor: pointer;
+}
+
+.ar-filter-group input::placeholder {
+    color: var(--text-muted);
+}
+
+.ar-filter-group select:focus,
+.ar-filter-group input[type="number"]:focus {
+    outline: none;
+
+    border-color: #8b5cf6;
+
+    box-shadow:
+        0 0 15px rgba(139, 92, 246, 0.12);
+}
+
+/* ========================================
+   PRICE RANGE INPUTS
+======================================== */
+
+.ar-filter-price-inputs {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+}
+
+.ar-filter-price-inputs input {
+    flex: 1;
+}
+
+.ar-filter-price-inputs > span {
+    color: var(--text-muted);
+
+    font-size: 12px;
+}
+
+.ar-filter-price-inputs input::-webkit-inner-spin-button,
+.ar-filter-price-inputs input::-webkit-outer-spin-button {
+    appearance: none;
+
+    margin: 0;
+}
+
+.ar-filter-price-inputs input[type="number"] {
+    appearance: textfield;
+}
+
+.ar-filter-apply {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 39px;
+
+    padding: 10px 16px;
+
+    color: #ffffff;
+
+    background: linear-gradient(
+        135deg,
+        #7c3aed,
+        #9333ea
+    );
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+
+.ar-filter-apply:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 5px 20px rgba(139, 92, 246, 0.3);
+}
+
+.ar-filter-error {
+    margin: 0;
+
+    color: #f87171;
+
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* ========================================
+   FEATURED PRODUCTS CHECKBOX
+======================================== */
+
+.ar-filter-group .ar-filter-checkbox {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    min-height: 44px;
+
+    padding: 12px;
+
+    color: var(--text-secondary);
+
+    background: #0e0e18;
+
+    border: 1px solid
+        rgba(255, 255, 255, 0.08);
+
+    border-radius: 9px;
+
+    font-size: 12px;
+    font-weight: 400;
+
+    cursor: pointer;
+}
+
+.ar-filter-checkbox input {
+    width: 17px;
+    height: 17px;
+
+    flex-shrink: 0;
+
+    accent-color: #8b5cf6;
+
+    cursor: pointer;
+}
+
+.ar-filter-checkbox:hover {
+    border-color:
+        rgba(139, 92, 246, 0.4);
+}
+
+/* ========================================
+   RESET FILTERS
+======================================== */
+
+.ar-filter-reset {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    align-self: flex-start;
+
+    gap: 9px;
+
+    min-height: 40px;
+
+    padding: 10px 16px;
+
+    color: #c4b5fd;
+
+    background: rgba(139, 92, 246, 0.06);
+
+    border: 1px solid
+        rgba(139, 92, 246, 0.3);
+
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.ar-filter-reset:hover {
+    background: rgba(139, 92, 246, 0.15);
+
+    border-color: #8b5cf6;
+}
+
+/* ========================================
+   ACTIVE FILTER TAGS
+======================================== */
+
+.ar-filter-active-tags {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 9px;
+}
+
+.ar-filter-tag {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    max-width: 100%;
+
+    padding: 8px 12px;
+
+    color: #c4b5fd;
+
+    background: rgba(139, 92, 246, 0.1);
+
+    border: 1px solid
+        rgba(139, 92, 246, 0.25);
+
+    border-radius: 50px;
+
+    font-size: 11px;
+
+    overflow-wrap: anywhere;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.ar-filter-tag svg {
+    flex-shrink: 0;
+}
+
+.ar-filter-tag:hover {
+    background: rgba(139, 92, 246, 0.2);
+
+    border-color: #8b5cf6;
+}
+
+.ar-filter-clear-all {
+    padding: 8px 10px;
+
+    color: #f87171;
+
+    background: transparent;
+
+    border: none;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    cursor: pointer;
+}
+
+.ar-filter-clear-all:hover {
+    color: #fca5a5;
+
+    text-decoration: underline;
+}
+
+/* ========================================
+   PRODUCT RESULTS COUNT
+======================================== */
+
+.ar-filter-results {
+    display: flex;
+    align-items: center;
+
+    padding: 18px 0 0;
+
+    border-top: 1px solid
+        rgba(255, 255, 255, 0.07);
+
+    color: var(--text-muted);
+
+    font-size: 13px;
+}
+
+.ar-filter-results strong {
+    color: #f8fafc;
+
+    font-weight: 600;
+}
+
+/* ========================================
+   KEYBOARD ACCESSIBILITY
+======================================== */
+
+.ar-product-filters button:focus-visible,
+.ar-product-filters select:focus-visible,
+.ar-product-filters input:focus-visible {
+    outline: 2px solid #a78bfa;
+    outline-offset: 3px;
+}
+
+.ar-filter-search input:focus-visible {
+    outline: none;
+}
+
+/* ========================================
+   FILTER PANEL ANIMATION
+======================================== */
+
+@keyframes arFilterReveal {
+    from {
+        opacity: 0;
+
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   TABLET RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1024px) {
+    .ar-filter-toolbar {
+        gap: 12px;
+    }
+
+    .ar-filter-categories {
+        gap: 9px;
+    }
+
+    .ar-filter-category {
+        padding: 11px 14px;
+
+        font-size: 11px;
+    }
+
+    .ar-filter-advanced-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 20px;
+    }
+}
+
+/* ========================================
+   MOBILE RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 768px) {
+    .ar-product-filters {
+        gap: 18px;
+
+        margin-top: 22px;
+    }
+
+    .ar-filter-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .ar-filter-search {
+        width: 100%;
+    }
+
+    .ar-filter-toolbar-actions {
+        width: 100%;
+    }
+
+    .ar-filter-sort {
+        flex: 1;
+
+        min-width: 0;
+    }
+
+    .ar-filter-categories {
+        flex-wrap: nowrap;
+
+        overflow-x: auto;
+
+        padding: 5px 2px 12px;
+
+        scrollbar-width: thin;
+
+        scrollbar-color:
+            rgba(139, 92, 246, 0.4)
+            transparent;
+    }
+
+    .ar-filter-category {
+        flex-shrink: 0;
+    }
+
+    .ar-filter-advanced {
+        padding: 20px;
+
+        gap: 20px;
+    }
+
+    .ar-filter-advanced-grid {
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+}
+
+/* ========================================
+   SMALL MOBILE DEVICES
+======================================== */
+
+@media (max-width: 480px) {
+    .ar-filter-search {
+        min-height: 46px;
+
+        padding: 0 12px;
+    }
+
+    .ar-filter-search input {
+        font-size: 11px;
+    }
+
+    .ar-filter-sort select,
+    .ar-filter-toggle {
+        min-height: 44px;
+
+        font-size: 11px;
+    }
+
+    .ar-filter-toggle {
+        padding: 10px 14px;
+    }
+
+    .ar-filter-category {
+        min-height: 40px;
+
+        padding: 10px 12px;
+
+        font-size: 10px;
+
+        gap: 7px;
+    }
+
+    .ar-filter-category svg {
+        width: 15px;
+        height: 15px;
+    }
+
+    .ar-filter-advanced {
+        padding: 15px;
+
+        border-radius: 12px;
+    }
+
+    .ar-filter-advanced-header h3 {
+        font-size: 15px;
+    }
+
+    .ar-filter-results {
+        font-size: 11px;
+    }
+
+    .ar-filter-tag {
+        font-size: 10px;
+    }
+}
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .ar-filter-advanced {
+        animation: none;
+    }
+
+    .ar-product-filters *,
+    .ar-product-filters *::before,
+    .ar-product-filters *::after {
+        transition: none;
+    }
+
+    .ar-filter-category:hover,
+    .ar-filter-category:hover svg,
+    .ar-filter-apply:hover {
+        transform: none;
+    }
+}

@@ -1,0 +1,673 @@
+
+/* ========================================
+   AR STORE — PREMIUM NAVBAR
+======================================== */
+
+.ar-navbar {
+    position: sticky;
+
+    top: 0;
+    left: 0;
+
+    z-index: 1000;
+
+    width: 100%;
+    height: var(--navbar-height);
+
+    background: rgba(8, 9, 15, 0.82);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border-bottom: 1px solid var(--border);
+
+    transition:
+        background 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.ar-navbar-scrolled {
+    background: rgba(8, 9, 15, 0.96);
+
+    border-bottom-color:
+        rgba(139, 92, 246, 0.2);
+
+    box-shadow:
+        0 8px 35px rgba(0, 0, 0, 0.3);
+}
+
+/* ========================================
+   NAVBAR CONTAINER
+======================================== */
+
+.ar-navbar-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 24px;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: var(--container-width);
+
+    margin-inline: auto;
+
+    padding-inline: 32px;
+}
+
+.ar-navbar-brand {
+    display: flex;
+    align-items: center;
+
+    flex-shrink: 0;
+}
+
+/* ========================================
+   DESKTOP NAVIGATION
+======================================== */
+
+.ar-desktop-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 30px;
+
+    height: 100%;
+}
+
+.ar-nav-link {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    height: 100%;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    color: var(--text-secondary);
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: color 0.2s ease;
+}
+
+.ar-nav-link:hover {
+    color: var(--text-primary);
+}
+
+.ar-nav-link-active {
+    color: var(--primary-light);
+}
+
+.ar-nav-active-line {
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 2px;
+
+    background: var(--gradient-primary);
+
+    border-radius: 4px 4px 0 0;
+
+    box-shadow:
+        0 0 12px rgba(139, 92, 246, 0.5);
+}
+
+/* ========================================
+   NAVBAR ACTIONS
+======================================== */
+
+.ar-navbar-actions {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    flex-shrink: 0;
+}
+
+.ar-nav-icon {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    color: var(--text-secondary);
+
+    background: transparent;
+
+    border: 1px solid transparent;
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.ar-nav-icon:hover {
+    color: var(--primary-light);
+
+    background: rgba(139, 92, 246, 0.08);
+
+    border-color: rgba(139, 92, 246, 0.15);
+
+    transform: translateY(-2px);
+}
+
+.ar-nav-icon:active {
+    transform: scale(0.94);
+}
+
+.ar-nav-wishlist:hover {
+    color: var(--accent-light);
+
+    background: rgba(217, 70, 239, 0.08);
+}
+
+/* ========================================
+   CART AND WISHLIST COUNTERS
+======================================== */
+
+.ar-nav-counter {
+    position: absolute;
+
+    top: 0;
+    right: -2px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 19px;
+    height: 19px;
+
+    padding-inline: 4px;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    line-height: 1;
+
+    color: #ffffff;
+
+    background: var(--primary-dark);
+
+    border: 2px solid var(--bg-primary);
+    border-radius: var(--radius-full);
+}
+
+.ar-wishlist-counter {
+    background: #a21caf;
+}
+
+.ar-nav-divider {
+    width: 1px;
+    height: 28px;
+
+    margin-inline: 3px;
+
+    background: var(--border);
+}
+
+/* ========================================
+   ACCOUNT BUTTON
+======================================== */
+
+.ar-nav-account-wrapper {
+    position: relative;
+}
+
+.ar-nav-account-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    min-height: 42px;
+
+    padding: 7px 13px;
+
+    color: var(--text-primary);
+
+    background: rgba(139, 92, 246, 0.08);
+
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.ar-nav-account-button:hover {
+    background: rgba(139, 92, 246, 0.15);
+
+    border-color: rgba(139, 92, 246, 0.45);
+}
+
+.ar-nav-sign-in-text {
+    font-size: 13px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+.ar-nav-sign-in-arrow {
+    color: var(--primary-light);
+}
+
+.ar-nav-account-avatar {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 30px;
+
+    overflow: hidden;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    color: #ffffff;
+
+    background: var(--gradient-primary);
+
+    border-radius: 50%;
+}
+
+.ar-nav-account-avatar img {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.ar-nav-account-chevron {
+    color: var(--text-secondary);
+
+    transition: transform 0.2s ease;
+}
+
+.ar-nav-chevron-open {
+    transform: rotate(180deg);
+}
+
+/* ========================================
+   ACCOUNT DROPDOWN
+======================================== */
+
+.ar-nav-account-dropdown {
+    position: absolute;
+
+    top: calc(100% + 18px);
+    right: 0;
+
+    width: 280px;
+    max-width: calc(100vw - 32px);
+
+    overflow: hidden;
+
+    background: rgba(20, 20, 32, 0.98);
+
+    backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    border-radius: var(--radius-lg);
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.45);
+
+    transform-origin: top right;
+}
+
+/* ========================================
+   ACCOUNT INFORMATION
+======================================== */
+
+.ar-nav-account-header {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 20px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(139, 92, 246, 0.12),
+        transparent
+    );
+
+    border-bottom: 1px solid var(--border);
+}
+
+.ar-nav-dropdown-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+
+    flex-shrink: 0;
+
+    font-size: 20px;
+    font-weight: 700;
+
+    color: #ffffff;
+
+    background: var(--gradient-primary);
+
+    border-radius: 14px;
+}
+
+.ar-nav-account-info {
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+
+    min-width: 0;
+}
+
+.ar-nav-account-info strong {
+    overflow: hidden;
+
+    font-size: 14px;
+
+    color: var(--text-primary);
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ar-nav-account-info span {
+    overflow: hidden;
+
+    font-size: 11px;
+
+    color: var(--text-secondary);
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ar-nav-account-info small {
+    font-size: 10px;
+    font-weight: 600;
+
+    color: var(--primary-light);
+}
+
+/* ========================================
+   ACCOUNT NAVIGATION LINKS
+======================================== */
+
+.ar-nav-account-links {
+    display: flex;
+    flex-direction: column;
+
+    gap: 3px;
+
+    padding: 10px;
+}
+
+.ar-nav-account-link {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 12px;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    color: var(--text-secondary);
+
+    text-decoration: none;
+
+    border-radius: 9px;
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease;
+}
+
+.ar-nav-account-link svg {
+    color: var(--primary-light);
+}
+
+.ar-nav-account-link:hover {
+    color: var(--text-primary);
+
+    background: rgba(139, 92, 246, 0.1);
+}
+
+/* ========================================
+   LOGOUT BUTTON
+======================================== */
+
+.ar-nav-account-footer {
+    padding: 10px;
+
+    border-top: 1px solid var(--border);
+}
+
+.ar-nav-account-logout {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    width: 100%;
+
+    padding: 12px;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    color: #f87171;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 9px;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+.ar-nav-account-logout:hover {
+    background: rgba(239, 68, 68, 0.1);
+}
+
+/* ========================================
+   MOBILE MENU BUTTON
+======================================== */
+
+.ar-mobile-menu-button {
+    display: none;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1200px) {
+    .ar-navbar-container {
+        gap: 16px;
+
+        padding-inline: 24px;
+    }
+
+    .ar-desktop-navigation {
+        gap: 20px;
+    }
+
+    .ar-navbar-actions {
+        gap: 6px;
+    }
+
+    .ar-nav-link {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .ar-desktop-navigation {
+        display: none;
+    }
+
+    .ar-mobile-menu-button {
+        display: inline-flex;
+    }
+
+    .ar-navbar-container {
+        gap: 12px;
+    }
+
+    .ar-navbar-brand {
+        margin-right: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .ar-navbar-container {
+        padding-inline: 16px;
+    }
+
+    .ar-navbar-actions {
+        gap: 4px;
+    }
+
+    .ar-nav-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .ar-nav-divider {
+        display: none;
+    }
+
+    .ar-nav-sign-in-text,
+    .ar-nav-sign-in-arrow {
+        display: none;
+    }
+
+    .ar-nav-account-button {
+        min-height: 38px;
+
+        padding: 6px 8px;
+    }
+
+    .ar-nav-account-chevron {
+        display: none;
+    }
+
+    .ar-nav-account-dropdown {
+        top: calc(100% + 14px);
+    }
+}
+
+@media (max-width: 480px) {
+    .ar-navbar-container {
+        gap: 5px;
+
+        padding-inline: 10px;
+    }
+
+    .ar-nav-wishlist {
+        display: none;
+    }
+
+    .ar-nav-icon {
+        width: 34px;
+        height: 36px;
+    }
+
+    .ar-navbar-brand .ar-logo {
+        gap: 5px;
+    }
+
+    .ar-navbar-brand .ar-logo-symbol {
+        width: 40px;
+    }
+
+    .ar-navbar-brand .ar-logo-text {
+        font-size: 17px;
+    }
+
+    .ar-navbar-actions {
+        gap: 2px;
+    }
+
+    .ar-nav-account-button {
+        padding: 5px 7px;
+    }
+
+    .ar-nav-account-avatar {
+        width: 26px;
+        height: 26px;
+    }
+}
+
+/* ========================================
+   REDUCED MOTION SUPPORT
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .ar-navbar,
+    .ar-navbar *,
+    .ar-navbar *::before,
+    .ar-navbar *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .ar-nav-icon:hover,
+    .ar-nav-icon:active {
+        transform: none;
+    }
+}
+
+/* Isolated navbar account sizing */
+.ar-navbar .ar-nav-account-wrapper { flex: 0 0 auto; align-self: center; }
+.ar-navbar .ar-nav-account-button { height: 46px; min-height: 46px; padding: 4px 9px; box-sizing: border-box; }
+.ar-navbar .ar-nav-account-avatar { width: 36px; height: 36px; min-width: 36px; min-height: 36px; flex: 0 0 36px; margin: 0; padding: 0; font-size: 15px; line-height: 1; box-sizing: border-box; }
+.ar-navbar .ar-nav-account-chevron { flex-shrink: 0; }
+@media (max-width: 768px) {
+ .ar-navbar .ar-nav-account-button { height: 40px; min-height: 40px; padding: 4px 7px; }
+ .ar-navbar .ar-nav-account-avatar { width: 30px; height: 30px; min-width: 30px; min-height: 30px; flex-basis: 30px; }
+}

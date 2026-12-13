@@ -1,0 +1,204 @@
+
+/* ========================================
+   AR STORE — TEMPORARY HOMEPAGE
+======================================== */
+
+.ar-home-preview {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: calc(
+        100vh - var(--navbar-height)
+    );
+
+    padding: 70px 24px;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    background: #08090f;
+}
+
+/* ========================================
+   BACKGROUND GRID
+======================================== */
+
+.ar-home-preview-grid {
+    position: absolute;
+    inset: 0;
+
+    z-index: -1;
+
+    background-image:
+        linear-gradient(
+            rgba(139, 92, 246, 0.045) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(139, 92, 246, 0.045) 1px,
+            transparent 1px
+        );
+
+    background-size: 55px 55px;
+
+    mask-image: radial-gradient(
+        ellipse at center,
+        black,
+        transparent 85%
+    );
+
+    pointer-events: none;
+}
+
+/* ========================================
+   PURPLE BACKGROUND GLOW
+======================================== */
+
+.ar-home-preview-glow {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 650px;
+    height: 650px;
+
+    z-index: -1;
+
+    background: radial-gradient(
+        circle,
+        rgba(139, 92, 246, 0.17),
+        transparent 70%
+    );
+
+    transform: translate(-50%, -50%);
+
+    pointer-events: none;
+}
+
+/* ========================================
+   HOMEPAGE CONTENT
+======================================== */
+
+.ar-home-preview-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 27px;
+
+    width: 100%;
+    max-width: 850px;
+
+    text-align: center;
+}
+
+/* ========================================
+   PREMIUM LABEL
+======================================== */
+
+.ar-home-preview-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 9px 15px;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 0.12em;
+
+    color: #c084fc;
+
+    background: rgba(139, 92, 246, 0.08);
+
+    border: 1px solid
+        rgba(139, 92, 246, 0.25);
+
+    border-radius: 50px;
+}
+
+/* ========================================
+   HEADING AND DESCRIPTION
+======================================== */
+
+.ar-home-preview-content h1 {
+    margin: 0;
+
+    font-family: var(--font-heading);
+    font-size: clamp(36px, 6vw, 76px);
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.ar-home-preview-content p {
+    max-width: 590px;
+
+    font-size: 16px;
+    line-height: 1.9;
+
+    color: var(--text-secondary);
+}
+
+/* ========================================
+   ACTION BUTTONS
+======================================== */
+
+.ar-home-preview-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-top: 5px;
+}
+
+.ar-home-preview-note {
+    margin-top: 10px;
+
+    font-size: 12px;
+
+    color: var(--text-muted);
+}
+
+/* ========================================
+   MOBILE RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 480px) {
+    .ar-home-preview {
+        padding: 50px 18px;
+    }
+
+    .ar-home-preview-content {
+        gap: 22px;
+    }
+
+    .ar-home-preview-label {
+        font-size: 8px;
+    }
+
+    .ar-home-preview-content p {
+        font-size: 14px;
+    }
+
+    .ar-home-preview-actions {
+        flex-direction: column;
+
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .ar-home-preview-actions .btn {
+        width: 100%;
+    }
+}

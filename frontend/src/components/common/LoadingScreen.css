@@ -1,0 +1,448 @@
+
+/* ========================================
+   AR STORE — CINEMATIC LOADING SCREEN
+======================================== */
+
+.ar-loading-screen {
+    position: fixed;
+    inset: 0;
+
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+    min-height: 100dvh;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    background: var(--bg-primary);
+}
+
+/* ========================================
+   BACKGROUND EFFECTS
+======================================== */
+
+.ar-loading-background {
+    position: absolute;
+    inset: 0;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+.ar-loading-grid {
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(139, 92, 246, 0.04) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(139, 92, 246, 0.04) 1px,
+            transparent 1px
+        );
+
+    background-size: 55px 55px;
+
+    mask-image: radial-gradient(
+        ellipse at center,
+        black,
+        transparent 75%
+    );
+}
+
+.ar-loading-glow {
+    position: absolute;
+
+    width: 500px;
+    height: 500px;
+
+    border-radius: 50%;
+
+    filter: blur(100px);
+
+    animation: arBackgroundPulse 5s ease-in-out infinite;
+}
+
+.ar-glow-one {
+    top: -180px;
+    left: -180px;
+
+    background: rgba(139, 92, 246, 0.14);
+}
+
+.ar-glow-two {
+    bottom: -180px;
+    right: -180px;
+
+    background: rgba(217, 70, 239, 0.12);
+
+    animation-delay: 2s;
+}
+
+@keyframes arBackgroundPulse {
+    0%,
+    100% {
+        opacity: 0.5;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+/* ========================================
+   FLOATING PARTICLES
+======================================== */
+
+.ar-loading-particles {
+    position: absolute;
+    inset: 0;
+}
+
+.ar-loading-particle {
+    position: absolute;
+
+    display: block;
+
+    border-radius: 50%;
+
+    background: var(--primary-light);
+
+    box-shadow:
+        0 0 10px rgba(139, 92, 246, 0.7);
+}
+
+.ar-loading-particle:nth-child(3n) {
+    background: var(--accent);
+
+    box-shadow:
+        0 0 10px rgba(217, 70, 239, 0.7);
+}
+
+/* ========================================
+   MAIN LOADING CONTENT
+======================================== */
+
+.ar-loading-content {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    padding: 24px;
+
+    z-index: 1;
+}
+
+.ar-loading-brand {
+    position: relative;
+
+    z-index: 2;
+
+    margin-bottom: 45px;
+}
+
+/* ========================================
+   ROTATING ORBIT RINGS
+======================================== */
+
+.ar-loading-orbits {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 420px;
+    height: 420px;
+
+    transform: translate(-50%, -50%);
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+.ar-orbit {
+    position: absolute;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(139, 92, 246, 0.15);
+}
+
+.ar-orbit-one {
+    inset: 0;
+
+    border-style: dashed;
+
+    animation: arOrbitRotate 30s linear infinite;
+}
+
+.ar-orbit-two {
+    inset: 30px;
+
+    border-color: rgba(217, 70, 239, 0.15);
+
+    animation: arOrbitRotate 20s linear infinite reverse;
+}
+
+.ar-orbit-three {
+    inset: 60px;
+
+    border-color: rgba(139, 92, 246, 0.2);
+
+    animation: arOrbitRotate 15s linear infinite;
+}
+
+.ar-orbit::after {
+    content: "";
+
+    position: absolute;
+
+    top: 14%;
+    left: 14%;
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: var(--primary-light);
+
+    box-shadow:
+        0 0 10px var(--primary),
+        0 0 20px var(--primary);
+}
+
+.ar-orbit-two::after {
+    background: var(--accent);
+
+    box-shadow:
+        0 0 10px var(--accent),
+        0 0 20px var(--accent);
+}
+
+@keyframes arOrbitRotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ========================================
+   LOADING PROGRESS INDICATOR
+======================================== */
+
+.ar-loading-progress {
+    position: relative;
+
+    width: 240px;
+    height: 4px;
+
+    overflow: hidden;
+
+    background: var(--bg-elevated);
+
+    border-radius: var(--radius-full);
+}
+
+.ar-loading-progress-bar {
+    width: 40%;
+    height: 100%;
+
+    border-radius: var(--radius-full);
+
+    background: var(--gradient-primary);
+
+    box-shadow:
+        0 0 15px rgba(139, 92, 246, 0.8);
+
+    animation: arLoadingProgress 1.8s ease-in-out infinite;
+}
+
+@keyframes arLoadingProgress {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(350%);
+    }
+}
+
+/* ========================================
+   LOADING MESSAGE
+======================================== */
+
+.ar-loading-message {
+    margin-top: 20px;
+
+    font-size: 11px;
+    font-weight: 500;
+
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-align: center;
+
+    color: var(--text-secondary);
+}
+
+/* ========================================
+   ANIMATED DOTS
+======================================== */
+
+.ar-loading-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    margin-top: 18px;
+}
+
+.ar-loading-dots span {
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+
+    background: var(--primary);
+
+    box-shadow:
+        0 0 8px rgba(139, 92, 246, 0.5);
+}
+
+.ar-loading-dots span:nth-child(2) {
+    background: var(--primary-light);
+}
+
+.ar-loading-dots span:nth-child(3) {
+    background: var(--accent);
+}
+
+/* ========================================
+   BOTTOM BRANDING
+======================================== */
+
+.ar-loading-footer {
+    position: absolute;
+
+    bottom: 35px;
+    left: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 16px;
+
+    width: 100%;
+
+    padding-inline: 20px;
+}
+
+.ar-loading-footer p {
+    font-size: 10px;
+    font-weight: 500;
+
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-align: center;
+
+    color: var(--text-muted);
+}
+
+.ar-loading-footer-line {
+    width: 45px;
+    height: 1px;
+
+    background: var(--gradient-primary);
+
+    opacity: 0.5;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 768px) {
+    .ar-loading-orbits {
+        width: 320px;
+        height: 320px;
+    }
+
+    .ar-loading-progress {
+        width: 200px;
+    }
+
+    .ar-loading-brand {
+        margin-bottom: 35px;
+    }
+
+    .ar-loading-message {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .ar-loading-orbits {
+        width: 270px;
+        height: 270px;
+    }
+
+    .ar-loading-progress {
+        width: 180px;
+    }
+
+    .ar-loading-footer {
+        bottom: 25px;
+        gap: 10px;
+    }
+
+    .ar-loading-footer p {
+        font-size: 8px;
+        letter-spacing: 0.12em;
+    }
+
+    .ar-loading-footer-line {
+        width: 25px;
+    }
+}
+
+/* ========================================
+   REDUCED MOTION SUPPORT
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .ar-loading-screen *,
+    .ar-loading-screen *::before,
+    .ar-loading-screen *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .ar-loading-progress-bar {
+        width: 100%;
+    }
+}

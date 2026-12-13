@@ -1,0 +1,20 @@
+.ar-terms-page{min-height:calc(100vh - var(--navbar-height,80px));padding:64px 0 80px;background:radial-gradient(ellipse at 50% 0,rgba(139,92,246,.13),transparent 55%),var(--bg-primary,#08090f)}
+.ar-terms-container{max-width:1100px;margin:0 auto}
+.ar-terms-header{text-align:center;margin-bottom:42px}
+.ar-terms-kicker{display:inline-flex;align-items:center;gap:8px;color:#a78bfa;font-size:12px;font-weight:700;letter-spacing:2px}
+.ar-terms-header h1{margin:16px 0;font-size:clamp(2rem,5vw,4rem);line-height:1.15}
+.ar-terms-header h1 span{background:linear-gradient(135deg,#a78bfa,#d946ef);background-clip:text;-webkit-background-clip:text;color:transparent}
+.ar-terms-header p{color:var(--text-secondary,#a1a1b5);margin-bottom:12px}
+.ar-terms-header small{color:var(--text-secondary,#a1a1b5);font-size:12px}
+.ar-terms-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.ar-terms-card{display:flex;align-items:flex-start;gap:16px;padding:24px;border:1px solid rgba(139,92,246,.2);border-radius:18px;background:var(--bg-surface,#141420);transition:border-color .25s,transform .25s}
+.ar-terms-card:hover{border-color:rgba(139,92,246,.65);transform:translateY(-3px)}
+.ar-terms-icon{flex:0 0 46px;height:46px;display:grid;place-items:center;border-radius:12px;background:rgba(139,92,246,.16);color:#c4b5fd}
+.ar-terms-card h2,.ar-terms-support h2{font-size:1.15rem;margin:0 0 10px;color:var(--text-primary,#f8fafc)}
+.ar-terms-card p,.ar-terms-support p{font-size:14px;line-height:1.8;color:var(--text-secondary,#a1a1b5);margin:0}
+.ar-terms-support{margin-top:28px;padding:30px;text-align:center;border:1px solid rgba(139,92,246,.3);border-radius:20px;background:linear-gradient(135deg,rgba(139,92,246,.14),rgba(217,70,239,.06))}
+.ar-terms-links{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:22px}
+.ar-terms-links a{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+@media(max-width:768px){.ar-terms-page{padding:40px 0 60px}.ar-terms-grid{grid-template-columns:1fr}.ar-terms-card{padding:18px}.ar-terms-support{padding:22px}}
+@media(max-width:480px){.ar-terms-links a{width:100%}.ar-terms-card{gap:12px}.ar-terms-icon{flex-basis:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){.ar-terms-card{transition:none}.ar-terms-card:hover{transform:none}}

@@ -1,0 +1,207 @@
+
+import {
+    PackageSearch,
+    AlertCircle,
+    RefreshCw,
+    ShoppingBag
+} from "lucide-react";
+
+import {
+    motion,
+    useReducedMotion
+} from "framer-motion";
+
+import ProductCard from "./ProductCard";
+
+import {
+    ProductGridSkeleton
+} from "../common/Loader";
+
+import "./ProductGrid.css";
+
+// ========================================
+// AR STORE — PRODUCT GRID
+// ========================================
+
+const ProductGrid = ({
+    products = [],
+    isLoading = false,
+    error = null,
+    onRetry,
+    onClearFilters,
+    hasFilters = false,
+    skeletonCount = 12
+}) => {
+
+    const reduceMotion = useReducedMotion();
+
+    // ====================================
+    // LOADING STATE
+    // ====================================
+
+    if (isLoading) {
+
+        return (
+            <div
+                className="ar-product-grid-loading"
+                role="status"
+                aria-busy="true"
+                aria-label="Loading products"
+            >
+
+                <ProductGridSkeleton
+                    count={skeletonCount}
+                />
+
+            </div>
+        );
+    }
+
+    // ====================================
+    // ERROR STATE
+    // ====================================
+
+    if (error) {
+
+        return (
+            <motion.div
+                className="ar-product-grid-state"
+                role="alert"
+                initial={
+                    reduceMotion
+                        ? false
+                        : { opacity: 0, y: 15 }
+                }
+                animate={{
+                    opacity: 1,
+                    y: 0
+                }}
+                transition={{ duration: 0.3 }}
+            >
+
+                <div className="ar-product-state-icon error">
+
+                    <AlertCircle
+                        size={44}
+                        strokeWidth={1.5}
+                    />
+
+                </div>
+
+                <h3>Unable to Load Products</h3>
+
+                <p>
+                    {typeof error === "string"
+                        ? error
+                        : "Something went wrong. Please try again."}
+                </p>
+
+                {onRetry && (
+
+                    <button
+                        type="button"
+                        className="btn btn-primary"
+                        onClick={onRetry}
+                    >
+
+                        <RefreshCw size={17} />
+
+                        Try Again
+
+                    </button>
+
+                )}
+
+            </motion.div>
+        );
+    }
+
+    // ====================================
+    // EMPTY PRODUCT STATE
+    // ====================================
+
+    if (products.length === 0) {
+
+        const EmptyIcon = hasFilters
+            ? PackageSearch
+            : ShoppingBag;
+
+        return (
+            <motion.div
+                className="ar-product-grid-state"
+                role="status"
+                initial={
+                    reduceMotion
+                        ? false
+                        : { opacity: 0, y: 15 }
+                }
+                animate={{
+                    opacity: 1,
+                    y: 0
+                }}
+                transition={{ duration: 0.3 }}
+            >
+
+                <div className="ar-product-state-icon">
+
+                    <EmptyIcon
+                        size={44}
+                        strokeWidth={1.5}
+                    />
+
+                </div>
+
+                <h3>
+                    {hasFilters
+                        ? "No Products Found"
+                        : "Products Coming Soon"}
+                </h3>
+
+                <p>
+                    {hasFilters
+                        ? "We couldn't find any products matching your filters. Try changing your search or clearing the filters."
+                        : "Our premium collection is coming soon. Stay tuned for exciting products and exclusive deals."}
+                </p>
+
+                {hasFilters && onClearFilters && (
+
+                    <button
+                        type="button"
+                        className="btn btn-primary"
+                        onClick={onClearFilters}
+                    >
+
+                        <RefreshCw size={17} />
+
+                        Clear Filters
+
+                    </button>
+
+                )}
+
+            </motion.div>
+        );
+    }
+
+    // ====================================
+    // PRODUCT GRID
+    // ====================================
+
+    return (
+        <div className="ar-product-grid">
+
+            {products.map((product, index) => (
+
+                <ProductCard
+                    key={product._id}
+                    product={product}
+                    index={index}
+                />
+
+            ))}
+
+        </div>
+    );
+};
+
+export default ProductGrid;

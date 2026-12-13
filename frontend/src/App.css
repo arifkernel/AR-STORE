@@ -1,0 +1,164 @@
+
+/* ========================================
+   AR STORE — ROOT APPLICATION
+======================================== */
+
+#root {
+    width: 100%;
+    min-height: 100vh;
+}
+
+.app {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.page {
+    min-height: calc(
+        100vh - var(--navbar-height)
+    );
+}
+
+.page-enter {
+    animation: fadeInUp 0.4s ease;
+}
+
+/* ========================================
+   TEMPORARY COMING SOON PAGE
+======================================== */
+
+.ar-coming-soon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 24px;
+
+    min-height: calc(
+        100vh - var(--navbar-height)
+    );
+
+    padding: 50px 20px;
+
+    text-align: center;
+
+    background: radial-gradient(
+        ellipse at center,
+        rgba(139, 92, 246, 0.08),
+        transparent 65%
+    );
+}
+
+/* ========================================
+   ANIMATED CONSTRUCTION ICON
+======================================== */
+
+.ar-coming-soon-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100px;
+    height: 100px;
+
+    color: #c084fc;
+
+    background: rgba(139, 92, 246, 0.1);
+
+    border: 1px solid
+        rgba(139, 92, 246, 0.3);
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 0 35px rgba(139, 92, 246, 0.15);
+
+    animation: arComingSoonFloat
+        4s ease-in-out infinite;
+}
+
+/* ========================================
+   HEADING AND DESCRIPTION
+======================================== */
+
+.ar-coming-soon h1 {
+    margin: 0;
+
+    font-family: var(--font-heading);
+    font-size: clamp(28px, 5vw, 48px);
+
+    color: var(--text-primary);
+}
+
+.ar-coming-soon p {
+    max-width: 450px;
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    color: var(--text-secondary);
+}
+
+/* ========================================
+   FLOATING ANIMATION
+======================================== */
+
+@keyframes arComingSoonFloat {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* ========================================
+   MOBILE RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 480px) {
+    .ar-coming-soon {
+        gap: 20px;
+
+        padding: 40px 18px;
+    }
+
+    .ar-coming-soon-icon {
+        width: 80px;
+        height: 80px;
+
+        border-radius: 20px;
+    }
+
+    .ar-coming-soon p {
+        font-size: 13px;
+    }
+}
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .ar-coming-soon-icon,
+    .page-enter {
+        animation: none;
+    }
+}

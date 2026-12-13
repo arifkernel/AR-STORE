@@ -1,0 +1,1058 @@
+
+/* ========================================
+   AR STORE — NEON GLASSMORPHISM DRAWER
+======================================== */
+
+.ar-mobile-menu-root {
+    position: fixed;
+    inset: 0;
+
+    z-index: 2000;
+
+    isolation: isolate;
+}
+
+/* ========================================
+   BACKDROP
+======================================== */
+
+.ar-mobile-menu-backdrop {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.7);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+/* ========================================
+   PREMIUM DRAWER
+======================================== */
+
+.ar-mobile-drawer {
+    position: absolute;
+
+    top: 10px;
+    left: 10px;
+    bottom: 10px;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 355px;
+    max-width: calc(100vw - 20px);
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+    background: linear-gradient(
+        155deg,
+        #171025 0%,
+        #0d0d19 40%,
+        #10101c 75%,
+        #1c102c 100%
+    );
+
+    border: 1px solid rgba(192, 132, 252, 0.65);
+    border-radius: 22px;
+
+    box-shadow:
+        0 0 25px rgba(139, 92, 246, 0.2),
+        inset 0 0 25px rgba(139, 92, 246, 0.04),
+        20px 0 70px rgba(0, 0, 0, 0.55);
+
+    outline: none;
+}
+
+/* ========================================
+   DECORATIVE BACKGROUND EFFECTS
+======================================== */
+
+.ar-mobile-effects {
+    position: absolute;
+    inset: 0;
+
+    overflow: hidden;
+
+    z-index: -1;
+
+    pointer-events: none;
+}
+
+.ar-mobile-glow-top,
+.ar-mobile-glow-bottom {
+    position: absolute;
+
+    width: 230px;
+    height: 230px;
+
+    border-radius: 50%;
+
+    filter: blur(65px);
+
+    animation: arMobileGlow 6s ease-in-out infinite;
+}
+
+.ar-mobile-glow-top {
+    top: -150px;
+    left: -60px;
+
+    background: rgba(139, 92, 246, 0.25);
+}
+
+.ar-mobile-glow-bottom {
+    bottom: -140px;
+    right: -70px;
+
+    background: rgba(217, 70, 239, 0.22);
+
+    animation-delay: 2s;
+}
+
+@keyframes arMobileGlow {
+    0%,
+    100% {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+/* ========================================
+   ANIMATED PURPLE WAVES
+======================================== */
+
+.ar-mobile-wave {
+    position: absolute;
+
+    right: -150px;
+    bottom: -130px;
+
+    width: 500px;
+    height: 240px;
+
+    border-radius: 50%;
+
+    border-top: 1px solid rgba(168, 85, 247, 0.3);
+
+    background: linear-gradient(
+        180deg,
+        rgba(124, 58, 237, 0.1),
+        transparent 45%
+    );
+
+    transform: rotate(-35deg);
+
+    animation: arMobileWave 8s ease-in-out infinite;
+}
+
+.ar-mobile-wave-two {
+    bottom: -145px;
+    right: -135px;
+
+    opacity: 0.7;
+
+    animation-delay: -2s;
+}
+
+.ar-mobile-wave-three {
+    bottom: -160px;
+    right: -120px;
+
+    opacity: 0.5;
+
+    animation-delay: -4s;
+}
+
+@keyframes arMobileWave {
+    0%,
+    100% {
+        transform: rotate(-35deg) translateY(0);
+    }
+
+    50% {
+        transform: rotate(-32deg) translateY(-12px);
+    }
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.ar-mobile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    min-height: 72px;
+
+    padding: 16px 20px;
+
+    flex-shrink: 0;
+}
+
+.ar-mobile-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    flex-shrink: 0;
+
+    color: #c4b5fd;
+
+    background: transparent;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease,
+        transform 0.25s ease;
+}
+
+.ar-mobile-close:hover {
+    color: #ffffff;
+
+    background: rgba(139, 92, 246, 0.15);
+
+    transform: rotate(90deg);
+}
+
+/* ========================================
+   SCROLLABLE CONTENT
+======================================== */
+
+.ar-mobile-content {
+    display: flex;
+    flex-direction: column;
+
+    gap: 16px;
+
+    flex: 1;
+
+    min-height: 0;
+
+    padding: 4px 18px 20px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    overscroll-behavior: contain;
+
+    scrollbar-width: thin;
+    scrollbar-color: #553080 transparent;
+}
+
+.ar-mobile-content::-webkit-scrollbar {
+    width: 4px;
+}
+
+.ar-mobile-content::-webkit-scrollbar-thumb {
+    background: #553080;
+
+    border-radius: 10px;
+}
+
+/* ========================================
+   PROFILE CARD
+======================================== */
+
+.ar-mobile-user {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    padding: 16px 13px;
+
+    flex-shrink: 0;
+
+    background: linear-gradient(
+        135deg,
+        rgba(139, 92, 246, 0.15),
+        rgba(255, 255, 255, 0.025)
+    );
+
+    border: 1px solid rgba(139, 92, 246, 0.17);
+    border-radius: 14px;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.ar-mobile-user-admin {
+    border-color: rgba(245, 158, 11, 0.2);
+}
+
+.ar-mobile-avatar {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+
+    flex-shrink: 0;
+
+    font-size: 20px;
+    font-weight: 700;
+
+    color: #ffffff;
+
+    background: linear-gradient(
+        135deg,
+        #a855f7,
+        #6d28d9
+    );
+
+    border: 1px solid rgba(192, 132, 252, 0.5);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 20px rgba(139, 92, 246, 0.3);
+}
+
+.ar-mobile-avatar img {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+}
+
+.ar-mobile-online-dot {
+    position: absolute;
+
+    right: -1px;
+    bottom: 0;
+
+    width: 12px;
+    height: 12px;
+
+    background: #22c55e;
+
+    border: 2px solid #171025;
+    border-radius: 50%;
+
+    box-shadow: 0 0 8px rgba(34, 197, 94, 0.5);
+}
+
+.ar-mobile-user-info {
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+.ar-mobile-user-info strong {
+    overflow: hidden;
+
+    font-size: 13px;
+    font-weight: 650;
+
+    color: #f8fafc;
+
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.ar-mobile-user-info > span:not(.ar-mobile-role) {
+    overflow: hidden;
+
+    font-size: 11px;
+
+    color: #c4b5fd;
+
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* ========================================
+   CUSTOMER AND ADMIN ROLE BADGES
+======================================== */
+
+.ar-mobile-role {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 4px;
+
+    width: fit-content;
+
+    padding: 3px 9px;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    color: #e9d5ff;
+
+    background: rgba(126, 34, 206, 0.45);
+
+    border-radius: 20px;
+}
+
+.ar-mobile-role-admin {
+    color: #fde68a;
+
+    background: linear-gradient(
+        135deg,
+        rgba(180, 83, 9, 0.55),
+        rgba(245, 158, 11, 0.18)
+    );
+
+    border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+/* ========================================
+   SEARCH FIELD
+======================================== */
+
+.ar-mobile-search {
+    display: flex;
+    align-items: center;
+
+    gap: 11px;
+
+    width: 100%;
+
+    min-height: 42px;
+
+    padding: 10px 13px;
+
+    flex-shrink: 0;
+
+    font-size: 12px;
+
+    text-align: left;
+
+    color: #c4b5fd;
+
+    background: rgba(139, 92, 246, 0.055);
+
+    border: 1px solid rgba(167, 139, 250, 0.35);
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.ar-mobile-search:hover {
+    border-color: #a78bfa;
+
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.15);
+}
+
+/* ========================================
+   NAVIGATION SECTIONS
+======================================== */
+
+.ar-mobile-section {
+    display: flex;
+    flex-direction: column;
+
+    gap: 3px;
+
+    flex-shrink: 0;
+}
+
+.ar-mobile-section-title {
+    margin: 0 0 7px;
+
+    padding-inline: 2px;
+
+    font-family: var(--font-primary);
+    font-size: 11px;
+    font-weight: 600;
+
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    color: #c4b5fd;
+}
+
+/* ========================================
+   NAVIGATION LINKS
+======================================== */
+
+.ar-mobile-link {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    width: 100%;
+    min-height: 41px;
+
+    padding: 9px 12px;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    text-align: left;
+    text-decoration: none;
+
+    color: #e5e7eb;
+
+    background: transparent;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.ar-mobile-link > svg:first-child {
+    flex-shrink: 0;
+
+    color: #c084fc;
+}
+
+.ar-mobile-link-text {
+    flex: 1;
+
+    min-width: 0;
+}
+
+.ar-mobile-link:hover {
+    color: #ffffff;
+
+    background: rgba(139, 92, 246, 0.08);
+}
+
+/* ========================================
+   NEON ACTIVE NAVIGATION
+======================================== */
+
+.ar-mobile-link-active {
+    color: #ffffff;
+
+    background: linear-gradient(
+        100deg,
+        rgba(126, 34, 206, 0.65),
+        rgba(76, 29, 149, 0.3)
+    );
+
+    border-color: rgba(168, 85, 247, 0.65);
+
+    box-shadow:
+        0 0 15px rgba(139, 92, 246, 0.18),
+        inset 0 0 14px rgba(168, 85, 247, 0.15);
+}
+
+.ar-mobile-link-active > svg:first-child {
+    color: #f3e8ff;
+
+    filter: drop-shadow(
+        0 0 6px rgba(192, 132, 252, 0.7)
+    );
+}
+
+.ar-mobile-link-arrow,
+.ar-mobile-category-arrow {
+    flex-shrink: 0;
+
+    color: #c4b5fd;
+
+    transition: transform 0.2s ease;
+}
+
+.ar-mobile-link:hover .ar-mobile-link-arrow {
+    transform: translateX(3px);
+}
+
+.ar-mobile-arrow-open {
+    transform: rotate(180deg);
+}
+
+/* ========================================
+   NEW ARRIVAL BADGE
+======================================== */
+
+.ar-mobile-new-badge {
+    padding: 3px 8px;
+
+    flex-shrink: 0;
+
+    font-size: 9px;
+    font-weight: 700;
+
+    color: #ffffff;
+
+    background: linear-gradient(
+        135deg,
+        #7e22ce,
+        #a21caf
+    );
+
+    border-radius: 20px;
+}
+
+/* ========================================
+   EXPANDABLE CATEGORIES
+======================================== */
+
+.ar-mobile-category-wrapper {
+    width: 100%;
+}
+
+.ar-mobile-categories {
+    overflow: hidden;
+
+    margin-top: 3px;
+
+    background: rgba(139, 92, 246, 0.035);
+
+    border-radius: 0 0 10px 10px;
+}
+
+.ar-mobile-category-link {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    width: 100%;
+
+    min-height: 37px;
+
+    padding: 9px 12px 9px 30px;
+
+    font-size: 12px;
+
+    text-align: left;
+    text-decoration: none;
+
+    color: #ddd6fe;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease;
+}
+
+.ar-mobile-category-link svg {
+    flex-shrink: 0;
+
+    color: #c4b5fd;
+}
+
+.ar-mobile-category-link:hover {
+    color: #ffffff;
+
+    background: rgba(139, 92, 246, 0.12);
+}
+
+.ar-mobile-view-categories {
+    color: #c084fc;
+
+    font-weight: 600;
+}
+
+/* ========================================
+   ADMIN DASHBOARD LINK
+======================================== */
+
+.ar-mobile-admin-link {
+    margin-bottom: 5px;
+
+    color: #f3e8ff;
+
+    background: linear-gradient(
+        90deg,
+        rgba(126, 34, 206, 0.4),
+        rgba(139, 92, 246, 0.12)
+    );
+
+    border-color: rgba(168, 85, 247, 0.4);
+}
+
+.ar-mobile-admin-link:hover {
+    background: rgba(126, 34, 206, 0.45);
+}
+
+/* ========================================
+   SHOPPING COUNTERS
+======================================== */
+
+.ar-mobile-counter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 23px;
+    height: 20px;
+
+    padding-inline: 6px;
+
+    flex-shrink: 0;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    color: #ffffff;
+
+    background: linear-gradient(
+        135deg,
+        #7e22ce,
+        #581c87
+    );
+
+    border: 1px solid rgba(192, 132, 252, 0.25);
+    border-radius: 20px;
+}
+
+/* ========================================
+   SECTION DIVIDER
+======================================== */
+
+.ar-mobile-divider {
+    width: 100%;
+    height: 1px;
+
+    flex-shrink: 0;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(167, 139, 250, 0.3),
+        transparent
+    );
+}
+
+/* ========================================
+   AUTHENTICATION FOOTER
+======================================== */
+
+.ar-mobile-footer {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 13px;
+
+    flex-shrink: 0;
+
+    padding: 14px 18px 16px;
+
+    padding-bottom: max(
+        16px,
+        env(safe-area-inset-bottom)
+    );
+
+    background: linear-gradient(
+        180deg,
+        rgba(15, 12, 25, 0.2),
+        rgba(15, 12, 25, 0.8)
+    );
+}
+
+.ar-mobile-auth-buttons {
+    display: flex;
+    flex-direction: column;
+
+    gap: 9px;
+}
+
+/* ========================================
+   PREMIUM AUTH BUTTONS
+======================================== */
+
+.ar-mobile-login,
+.ar-mobile-register,
+.ar-mobile-logout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    width: 100%;
+    min-height: 42px;
+
+    padding: 10px 14px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.2s ease;
+}
+
+/* ========================================
+   GLOWING SIGN IN BUTTON
+======================================== */
+
+.ar-mobile-login {
+    position: relative;
+
+    overflow: hidden;
+
+    color: #ffffff;
+
+    background: linear-gradient(
+        110deg,
+        #6d28d9,
+        #9333ea,
+        #7c3aed
+    );
+
+    background-size: 200% 100%;
+
+    border: 1px solid #c084fc;
+
+    box-shadow:
+        0 0 18px rgba(139, 92, 246, 0.45),
+        inset 0 0 12px rgba(255, 255, 255, 0.12);
+
+    animation: arMobileButtonGradient
+        4s ease infinite;
+}
+
+.ar-mobile-login::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+    left: -70%;
+
+    width: 40%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.2),
+        transparent
+    );
+
+    transform: skewX(-25deg);
+
+    animation: arMobileButtonShine
+        5s ease-in-out infinite;
+
+    pointer-events: none;
+}
+
+.ar-mobile-login:hover {
+    box-shadow:
+        0 0 25px rgba(168, 85, 247, 0.65);
+
+    transform: translateY(-1px);
+}
+
+@keyframes arMobileButtonGradient {
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes arMobileButtonShine {
+    0%,
+    65% {
+        left: -70%;
+    }
+
+    100% {
+        left: 140%;
+    }
+}
+
+/* ========================================
+   CREATE ACCOUNT BUTTON
+======================================== */
+
+.ar-mobile-register {
+    color: #ede9fe;
+
+    background: rgba(139, 92, 246, 0.06);
+
+    border: 1px solid rgba(192, 132, 252, 0.65);
+}
+
+.ar-mobile-register:hover {
+    background: rgba(139, 92, 246, 0.15);
+
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.2);
+}
+
+/* ========================================
+   SIGN OUT BUTTON
+======================================== */
+
+.ar-mobile-logout {
+    color: #fb7185;
+
+    background: rgba(239, 68, 68, 0.045);
+
+    border: 1px solid rgba(244, 63, 94, 0.65);
+}
+
+.ar-mobile-logout:hover {
+    background: rgba(239, 68, 68, 0.12);
+
+    box-shadow: 0 0 18px rgba(239, 68, 68, 0.15);
+}
+
+/* ========================================
+   COPYRIGHT
+======================================== */
+
+.ar-mobile-copyright {
+    font-size: 10px;
+
+    letter-spacing: 0.04em;
+    text-align: center;
+
+    color: #c4b5fd;
+}
+
+/* ========================================
+   SMALL MOBILE DEVICES
+======================================== */
+
+@media (max-width: 480px) {
+    .ar-mobile-drawer {
+        top: 6px;
+        left: 6px;
+        bottom: 6px;
+
+        width: 335px;
+        max-width: calc(100vw - 12px);
+
+        border-radius: 18px;
+    }
+
+    .ar-mobile-header {
+        min-height: 64px;
+
+        padding: 12px 16px;
+    }
+
+    .ar-mobile-content {
+        gap: 14px;
+
+        padding-inline: 14px;
+    }
+
+    .ar-mobile-user {
+        gap: 10px;
+
+        padding: 13px 11px;
+    }
+
+    .ar-mobile-avatar {
+        width: 42px;
+        height: 42px;
+    }
+
+    .ar-mobile-link {
+        gap: 10px;
+
+        min-height: 40px;
+
+        padding: 9px 10px;
+    }
+
+    .ar-mobile-footer {
+        padding-inline: 14px;
+    }
+}
+
+/* ========================================
+   SHORT SCREENS
+======================================== */
+
+@media (max-height: 650px) {
+    .ar-mobile-header {
+        min-height: 58px;
+
+        padding-block: 8px;
+    }
+
+    .ar-mobile-content {
+        gap: 12px;
+    }
+
+    .ar-mobile-footer {
+        gap: 8px;
+
+        padding-block: 10px;
+    }
+}
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .ar-mobile-drawer *,
+    .ar-mobile-drawer *::before,
+    .ar-mobile-drawer *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .ar-mobile-close:hover,
+    .ar-mobile-login:hover,
+    .ar-mobile-link:hover .ar-mobile-link-arrow {
+        transform: none;
+    }
+}
