@@ -17,6 +17,8 @@ import {
 
 import { Toaster } from "react-hot-toast";
 
+import { Analytics } from "@vercel/analytics/react";
+
 import {
     Construction,
     ArrowLeft
@@ -695,6 +697,7 @@ const App = () => {
     return (
         <BrowserRouter>
             <AppContent />
+            <Analytics />
         </BrowserRouter>
     );
 };
