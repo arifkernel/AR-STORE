@@ -5,12 +5,7 @@ import {
 } from "framer-motion";
 
 import Logo from "./Logo";
-
 import "./LoadingScreen.css";
-
-// ========================================
-// BACKGROUND PARTICLES
-// ========================================
 
 const particles = Array.from(
     { length: 24 },
@@ -18,15 +13,11 @@ const particles = Array.from(
         id: index,
         left: `${(index * 37 + 11) % 100}%`,
         top: `${(index * 53 + 17) % 100}%`,
-        size: 2 + (index % 4),
+        size: 2 + (index % 3),
         duration: 3 + (index % 5),
         delay: (index % 6) * 0.4
     })
 );
-
-// ========================================
-// LOADING SCREEN COMPONENT
-// ========================================
 
 const LoadingScreen = ({
     message = "Preparing your experience"
@@ -42,20 +33,17 @@ const LoadingScreen = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{
-                duration: reduceMotion ? 0 : 0.5
+                duration: reduceMotion ? 0 : 0.6
             }}
         >
-            {/* Background Effects */}
-
             <div
                 className="ar-loading-background"
                 aria-hidden="true"
             >
                 <div className="ar-loading-grid" />
-
                 <div className="ar-loading-glow ar-glow-one" />
-
                 <div className="ar-loading-glow ar-glow-two" />
+                <div className="ar-loading-halo" />
 
                 <div className="ar-loading-particles">
                     {particles.map(particle => (
@@ -72,16 +60,14 @@ const LoadingScreen = ({
                                 reduceMotion
                                     ? { opacity: 0.5 }
                                     : {
-                                        y: [0, -25, 0],
-                                        opacity: [0.2, 0.9, 0.2]
+                                        y: [0, -30, 0],
+                                        opacity: [0.15, 0.8, 0.15]
                                     }
                             }
                             transition={{
                                 duration: particle.duration,
                                 delay: particle.delay,
-                                repeat: reduceMotion
-                                    ? 0
-                                    : Infinity,
+                                repeat: reduceMotion ? 0 : Infinity,
                                 ease: "easeInOut"
                             }}
                         />
@@ -89,121 +75,110 @@ const LoadingScreen = ({
                 </div>
             </div>
 
-            {/* Main Loading Content */}
+            <div
+                className="ar-loading-top"
+                aria-hidden="true"
+            >
+                <span className="ar-loading-online-dot" />
+                AR STORE
+                <span className="ar-loading-top-divider" />
+                EXPERIENCE
+            </div>
 
             <div className="ar-loading-content">
 
-                <div
-                    className="ar-loading-orbits"
-                    aria-hidden="true"
-                >
-                    <div className="ar-orbit ar-orbit-one" />
+                <div className="ar-loading-stage">
 
-                    <div className="ar-orbit ar-orbit-two" />
+                    <div
+                        className="ar-loading-orbits"
+                        aria-hidden="true"
+                    >
+                        <div className="ar-orbit ar-orbit-one" />
+                        <div className="ar-orbit ar-orbit-two" />
+                        <div className="ar-orbit ar-orbit-three" />
+                    </div>
 
-                    <div className="ar-orbit ar-orbit-three" />
+                    <motion.div
+                        className="ar-loading-brand"
+                        initial={
+                            reduceMotion
+                                ? false
+                                : {
+                                    opacity: 0,
+                                    scale: 0.8,
+                                    y: 15
+                                }
+                        }
+                        animate={{
+                            opacity: 1,
+                            scale: 1,
+                            y: 0
+                        }}
+                        transition={{
+                            duration: reduceMotion ? 0 : 0.9,
+                            ease: "easeOut"
+                        }}
+                    >
+                        <Logo
+                            size="xl"
+                            showText={true}
+                            showTagline={true}
+                            animated={!reduceMotion}
+                            linkTo={null}
+                        />
+                    </motion.div>
+
                 </div>
 
                 <motion.div
-                    className="ar-loading-brand"
+                    className="ar-loading-indicator"
                     initial={
                         reduceMotion
                             ? false
-                            : {
-                                opacity: 0,
-                                scale: 0.85
-                            }
+                            : { opacity: 0, y: 10 }
                     }
-                    animate={{
-                        opacity: 1,
-                        scale: 1
-                    }}
+                    animate={{ opacity: 1, y: 0 }}
                     transition={{
-                        duration: reduceMotion ? 0 : 0.8,
-                        ease: "easeOut"
+                        duration: reduceMotion ? 0 : 0.5,
+                        delay: reduceMotion ? 0 : 0.3
                     }}
                 >
-                    <Logo
-                        size="xl"
-                        showText={true}
-                        showTagline={true}
-                        animated={!reduceMotion}
-                        linkTo={null}
-                    />
+                    <div
+                        className="ar-loading-progress"
+                        aria-hidden="true"
+                    >
+                        <div className="ar-loading-progress-bar" />
+                    </div>
+
+                    <p className="ar-loading-message">
+                        {message}
+                    </p>
+
+                    <div
+                        className="ar-loading-dots"
+                        aria-hidden="true"
+                    >
+                        <span />
+                        <span />
+                        <span />
+                    </div>
                 </motion.div>
 
-                {/* Animated Loading Indicator */}
-
-                <div
-                    className="ar-loading-progress"
-                    aria-hidden="true"
-                >
-                    <div className="ar-loading-progress-bar" />
-                </div>
-
-                {/* Loading Message */}
-
-                <motion.p
-                    className="ar-loading-message"
-                    animate={
-                        reduceMotion
-                            ? { opacity: 1 }
-                            : {
-                                opacity: [0.5, 1, 0.5]
-                            }
-                    }
-                    transition={{
-                        duration: 2,
-                        repeat: reduceMotion
-                            ? 0
-                            : Infinity
-                    }}
-                >
-                    {message}
-                </motion.p>
-
-                {/* Animated Dots */}
-
-                <div
-                    className="ar-loading-dots"
-                    aria-hidden="true"
-                >
-                    {[0, 1, 2].map(index => (
-                        <motion.span
-                            key={index}
-                            animate={
-                                reduceMotion
-                                    ? { opacity: 1 }
-                                    : {
-                                        y: [0, -6, 0],
-                                        opacity: [0.4, 1, 0.4]
-                                    }
-                            }
-                            transition={{
-                                duration: 1,
-                                delay: index * 0.15,
-                                repeat: reduceMotion
-                                    ? 0
-                                    : Infinity
-                            }}
-                        />
-                    ))}
-                </div>
-
             </div>
-
-            {/* Bottom Branding */}
 
             <div className="ar-loading-footer">
-                <span className="ar-loading-footer-line" />
+                <div className="ar-loading-footer-line" />
 
-                <p>
-                    The next generation of shopping
-                </p>
+                <div className="ar-loading-footer-text">
+                    <p>The next generation of shopping</p>
 
-                <span className="ar-loading-footer-line" />
+                    <span>
+                        Designed by Arif Rahaman
+                    </span>
+                </div>
+
+                <div className="ar-loading-footer-line" />
             </div>
-
         </motion.div>
     );
 };

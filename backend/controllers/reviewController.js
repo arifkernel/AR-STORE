@@ -45,7 +45,6 @@ const wrap = fn => async (req, res) => {
     }
 };
 
-// Validate product ID
 const productId = req => {
     if (!validId(req.params.productId)) {
         fail(400, "Invalid product ID.");
@@ -56,7 +55,6 @@ const productId = req => {
     );
 };
 
-// Validate review ID
 const reviewId = req => {
     if (!validId(req.params.reviewId)) {
         fail(400, "Invalid review ID.");
@@ -65,7 +63,6 @@ const reviewId = req => {
     return req.params.reviewId;
 };
 
-// Validate rating and comment
 const input = req => {
     const { rating, comment } = req.body || {};
 
@@ -94,7 +91,11 @@ const input = req => {
     };
 };
 
-// Verify delivered purchase
+// ========================================
+// VERIFIED PURCHASE CHECK
+// Used only for the Verified Purchase badge
+// ========================================
+
 const delivered = (user, product, session) =>
     Order.exists({
         user,
@@ -102,7 +103,10 @@ const delivered = (user, product, session) =>
         orderStatus: "Delivered"
     }).session(session || null);
 
-// MongoDB transaction helper
+// ========================================
+// MONGODB TRANSACTION
+// ========================================
+
 const transaction = async fn => {
     const session = await mongoose.startSession();
 
@@ -217,10 +221,20 @@ const getProductReviews = wrap(async (req, res) => {
 
 // ========================================
 // GET CUSTOMER'S OWN REVIEW
+// Purchase is no longer mandatory
 // ========================================
 
 const getMyReview = wrap(async (req, res) => {
     const product = productId(req);
+
+    const productExists = await Product.exists({
+        _id: product,
+        isActive: true
+    });
+
+    if (!productExists) {
+        fail(404, "Product not found.");
+    }
 
     const [review, purchased] = await Promise.all([
         Review.findOne({
@@ -233,17 +247,20 @@ const getMyReview = wrap(async (req, res) => {
 
     res.json({
         success: true,
+
         review,
+
+        isVerifiedPurchase: Boolean(purchased),
 
         canReview:
             req.user.role === "customer" &&
-            Boolean(purchased) &&
             !review
     });
 });
 
 // ========================================
 // CREATE REVIEW
+// All authenticated customers can review
 // ========================================
 
 const createReview = wrap(async (req, res) => {
@@ -264,19 +281,6 @@ const createReview = wrap(async (req, res) => {
             fail(404, "Product not found.");
         }
 
-        const purchased = await delivered(
-            req.user._id,
-            product,
-            session
-        );
-
-        if (!purchased) {
-            fail(
-                403,
-                "You can review this product after delivery."
-            );
-        }
-
         const existingReview = await Review.exists({
             product,
             user: req.user._id
@@ -289,13 +293,20 @@ const createReview = wrap(async (req, res) => {
             );
         }
 
+        const purchased = await delivered(
+            req.user._id,
+            product,
+            session
+        );
+
         const [review] = await Review.create(
             [
                 {
                     ...data,
                     product,
                     user: req.user._id,
-                    isVerifiedPurchase: true
+                    isVerifiedPurchase: Boolean(purchased),
+                    isVisible: true
                 }
             ],
             { session }
@@ -322,6 +333,10 @@ const updateReview = wrap(async (req, res) => {
     const id = reviewId(req);
     const data = input(req);
 
+    if (req.user.role !== "customer") {
+        fail(403, "Only customers can update reviews.");
+    }
+
     const result = await transaction(async session => {
         const review = await Review.findOne({
             _id: id,
@@ -338,11 +353,9 @@ const updateReview = wrap(async (req, res) => {
             session
         );
 
-        if (!purchased) {
-            fail(403, "Delivered purchase required.");
-        }
-
         Object.assign(review, data);
+
+        review.isVerifiedPurchase = Boolean(purchased);
 
         await review.save({ session });
 
@@ -450,7 +463,6 @@ const getAdminReviews = wrap(async (req, res) => {
     const page = Number(req.query.page ?? 1);
     const limit = Number(req.query.limit ?? 10);
 
-    // Validate pagination
     if (
         !Number.isInteger(page) ||
         page < 1 ||
@@ -462,7 +474,6 @@ const getAdminReviews = wrap(async (req, res) => {
         fail(400, "Invalid pagination.");
     }
 
-    // Validate search and filters
     if (
         typeof search !== "string" ||
         search.length > 100 ||
@@ -474,17 +485,14 @@ const getAdminReviews = wrap(async (req, res) => {
 
     const filter = {};
 
-    // Visibility filter
     if (visibility !== "all") {
         filter.isVisible = visibility === "visible";
     }
 
-    // Star rating filter
     if (rating !== "all") {
         filter.rating = Number(rating);
     }
 
-    // Join reviews with products and customers
     const pipeline = [
         {
             $match: filter
@@ -541,7 +549,6 @@ const getAdminReviews = wrap(async (req, res) => {
         }
     ];
 
-    // Search by product, customer or comment
     if (search.trim()) {
         const escaped = search
             .trim()
@@ -560,7 +567,6 @@ const getAdminReviews = wrap(async (req, res) => {
         });
     }
 
-    // Pagination and total review count
     pipeline.push({
         $facet: {
             reviews: [

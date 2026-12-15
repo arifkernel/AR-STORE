@@ -1,5 +1,5 @@
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 import {
     BrowserRouter,
@@ -10,7 +10,11 @@ import {
     useLocation
 } from "react-router-dom";
 
-import { AnimatePresence } from "framer-motion";
+import {
+    AnimatePresence,
+    useReducedMotion
+} from "framer-motion";
+
 import { Toaster } from "react-hot-toast";
 
 import {
@@ -98,6 +102,12 @@ import useWishlistStore from "./store/wishlistStore";
 import useUIStore from "./store/uiStore";
 
 import "./App.css";
+
+// ========================================
+// STARTUP CONFIGURATION
+// ========================================
+
+const STARTUP_DURATION = 2000;
 
 // ========================================
 // TEMPORARY PAGE COMPONENT
@@ -217,6 +227,14 @@ const AccountSettingsRouter = () => {
 
 const AppContent = () => {
 
+    const reduceMotion = useReducedMotion();
+
+    const [isStartupLoading, setIsStartupLoading] =
+        useState(true);
+
+    const [isLoaderExiting, setIsLoaderExiting] =
+        useState(false);
+
     const isAuthenticated = useAuthStore(
         state => state.isAuthenticated
     );
@@ -258,6 +276,65 @@ const AppContent = () => {
     }, [initializeAuth]);
 
     // ====================================
+    // CINEMATIC STARTUP LOADING
+    // ====================================
+
+    useEffect(() => {
+        const timer = window.setTimeout(() => {
+            setIsStartupLoading(false);
+        }, reduceMotion ? 0 : STARTUP_DURATION);
+
+        return () => {
+            window.clearTimeout(timer);
+        };
+    }, [reduceMotion]);
+
+    // ====================================
+    // LOADING SCREEN VISIBILITY
+    // ====================================
+
+    const showLoadingScreen =
+        isStartupLoading ||
+        isInitializing ||
+        isGlobalLoading;
+
+    const screenBlocked =
+        showLoadingScreen || isLoaderExiting;
+
+    const screenMessage =
+        isStartupLoading || isInitializing
+            ? "Preparing your experience"
+            : loadingMessage || "Please wait...";
+
+    // ====================================
+    // PRESERVE BLOCKING DURING FADE OUT
+    // ====================================
+
+    useEffect(() => {
+        if (showLoadingScreen) {
+            setIsLoaderExiting(true);
+        }
+    }, [showLoadingScreen]);
+
+    // ====================================
+    // PREVENT SCROLLING WHILE LOADING
+    // ====================================
+
+    useEffect(() => {
+        if (!screenBlocked) return;
+
+        const previousOverflow =
+            document.body.style.overflow;
+
+        document.body.style.overflow = "hidden";
+
+        return () => {
+            document.body.style.overflow =
+                previousOverflow;
+        };
+    }, [screenBlocked]);
+
+    // ====================================
     // SYNCHRONIZE CUSTOMER DATA
     // ====================================
 
@@ -285,276 +362,284 @@ const AppContent = () => {
     return (
         <div className="app">
 
-            <ScrollToTop />
+            <div inert={screenBlocked ? true : undefined}>
 
-            <Routes>
+                <ScrollToTop />
 
-                <Route element={<MainLayout />}>
+                <Routes>
 
-                    {/* HOMEPAGE */}
+                    <Route element={<MainLayout />}>
+
+                        {/* HOMEPAGE */}
+
+                        <Route
+                            index
+                            element={<HomePage />}
+                        />
+
+                        {/* SHOPPING PAGES */}
+
+                        <Route
+                            path="shop"
+                            element={<ShopPage />}
+                        />
+
+                        <Route
+                            path="categories"
+                            element={<CategoriesPage />}
+                        />
+
+                        <Route
+                            path="new-arrivals"
+                            element={<NewArrivalsPage />}
+                        />
+
+                        <Route
+                            path="product/:id"
+                            element={<ProductDetailsPage />}
+                        />
+
+                        {/* AUTHENTICATION PAGES */}
+
+                        <Route
+                            path="login"
+                            element={<LoginPage />}
+                        />
+
+                        <Route
+                            path="register"
+                            element={<RegisterPage />}
+                        />
+
+                        {/* PROTECTED SHOPPING PAGES */}
+
+                        <Route
+                            path="cart"
+                            element={
+                                <ProtectedRoute>
+                                    <CartPage />
+                                </ProtectedRoute>
+                            }
+                        />
+
+                        <Route
+                            path="wishlist"
+                            element={
+                                <ProtectedRoute>
+                                    <WishlistPage />
+                                </ProtectedRoute>
+                            }
+                        />
+
+                        <Route
+                            path="checkout"
+                            element={
+                                <ProtectedRoute>
+                                    <CheckoutPage />
+                                </ProtectedRoute>
+                            }
+                        />
+
+                        {/* CUSTOMER ACCOUNT PAGES */}
+
+                        <Route
+                            path="account"
+                            element={
+                                <ProtectedRoute>
+                                    <AccountPage />
+                                </ProtectedRoute>
+                            }
+                        />
+
+                        <Route
+                            path="account/orders"
+                            element={
+                                <ProtectedRoute>
+                                    <MyOrdersPage />
+                                </ProtectedRoute>
+                            }
+                        />
+
+                        <Route
+                            path="account/orders/:id"
+                            element={
+                                <ProtectedRoute>
+                                    <OrderDetailsPage />
+                                </ProtectedRoute>
+                            }
+                        />
+
+                        <Route
+                            path="account/settings"
+                            element={
+                                <ProtectedRoute>
+                                    <AccountSettingsRouter />
+                                </ProtectedRoute>
+                            }
+                        />
+
+                        <Route
+                            path="account/profile"
+                            element={
+                                <ProtectedRoute>
+                                    <EditProfilePage />
+                                </ProtectedRoute>
+                            }
+                        />
+
+                        <Route
+                            path="account/addresses"
+                            element={
+                                <ProtectedRoute>
+                                    <AddressesPage />
+                                </ProtectedRoute>
+                            }
+                        />
+
+                        {/* CUSTOMER SUPPORT */}
+
+                        <Route
+                            path="contact"
+                            element={<ContactPage />}
+                        />
+
+                        <Route
+                            path="shipping"
+                            element={<ShippingPage />}
+                        />
+
+                        <Route
+                            path="faq"
+                            element={<FAQPage />}
+                        />
+
+                        <Route
+                            path="privacy-policy"
+                            element={<PrivacyPolicyPage />}
+                        />
+
+                        <Route
+                            path="terms"
+                            element={<TermsPage />}
+                        />
+
+                        {/* PAGE NOT FOUND */}
+
+                        <Route
+                            path="*"
+                            element={
+                                <ComingSoon
+                                    title="404 — Page Not Found"
+                                />
+                            }
+                        />
+
+                    </Route>
+
+                    {/* ====================================
+                        PROTECTED ADMIN ROUTES
+                    ==================================== */}
 
                     <Route
-                        index
-                        element={<HomePage />}
-                    />
-
-                    {/* SHOPPING PAGES */}
-
-                    <Route
-                        path="shop"
-                        element={<ShopPage />}
-                    />
-
-                    <Route
-                        path="categories"
-                        element={<CategoriesPage />}
-                    />
-
-                    <Route
-                        path="new-arrivals"
-                        element={<NewArrivalsPage />}
-                    />
-
-                    <Route
-                        path="product/:id"
-                        element={<ProductDetailsPage />}
-                    />
-
-                    {/* AUTHENTICATION PAGES */}
-
-                    <Route
-                        path="login"
-                        element={<LoginPage />}
-                    />
-
-                    <Route
-                        path="register"
-                        element={<RegisterPage />}
-                    />
-
-                    {/* PROTECTED SHOPPING PAGES */}
-
-                    <Route
-                        path="cart"
+                        path="/admin"
                         element={
-                            <ProtectedRoute>
-                                <CartPage />
+                            <ProtectedRoute adminOnly>
+                                <AdminLayout />
                             </ProtectedRoute>
                         }
-                    />
+                    >
 
-                    <Route
-                        path="wishlist"
-                        element={
-                            <ProtectedRoute>
-                                <WishlistPage />
-                            </ProtectedRoute>
-                        }
-                    />
+                        <Route
+                            index
+                            element={<AdminDashboard />}
+                        />
 
-                    <Route
-                        path="checkout"
-                        element={
-                            <ProtectedRoute>
-                                <CheckoutPage />
-                            </ProtectedRoute>
-                        }
-                    />
+                        <Route
+                            path="products"
+                            element={<AdminProductsPage />}
+                        />
 
-                    {/* CUSTOMER ACCOUNT PAGES */}
+                        <Route
+                            path="products/new"
+                            element={
+                                <ProductFormPage key="new" />
+                            }
+                        />
 
-                    <Route
-                        path="account"
-                        element={
-                            <ProtectedRoute>
-                                <AccountPage />
-                            </ProtectedRoute>
-                        }
-                    />
+                        <Route
+                            path="products/:id/edit"
+                            element={
+                                <ProductFormPage key="edit" />
+                            }
+                        />
 
-                    <Route
-                        path="account/orders"
-                        element={
-                            <ProtectedRoute>
-                                <MyOrdersPage />
-                            </ProtectedRoute>
-                        }
-                    />
+                        <Route
+                            path="inventory"
+                            element={<AdminInventoryPage />}
+                        />
 
-                    <Route
-                        path="account/orders/:id"
-                        element={
-                            <ProtectedRoute>
-                                <OrderDetailsPage />
-                            </ProtectedRoute>
-                        }
-                    />
+                        <Route
+                            path="orders"
+                            element={<AdminOrdersPage />}
+                        />
 
-                    <Route
-                        path="account/settings"
-                        element={
-                            <ProtectedRoute>
-                                <AccountSettingsRouter />
-                            </ProtectedRoute>
-                        }
-                    />
+                        <Route
+                            path="customers"
+                            element={<AdminCustomersPage />}
+                        />
 
-                    <Route
-                        path="account/profile"
-                        element={
-                            <ProtectedRoute>
-                                <EditProfilePage />
-                            </ProtectedRoute>
-                        }
-                    />
+                        {/* ADMIN REVIEW MANAGEMENT */}
 
-                    <Route
-                        path="account/addresses"
-                        element={
-                            <ProtectedRoute>
-                                <AddressesPage />
-                            </ProtectedRoute>
-                        }
-                    />
+                        <Route
+                            path="reviews"
+                            element={<AdminReviewsPage />}
+                        />
 
-                    {/* CUSTOMER SUPPORT */}
+                        <Route
+                            path="analytics"
+                            element={<AdminAnalyticsPage />}
+                        />
 
-                    <Route
-                        path="contact"
-                        element={<ContactPage />}
-                    />
+                        <Route
+                            path="settings"
+                            element={<AdminSettingsPage />}
+                        />
 
-                    <Route
-                        path="shipping"
-                        element={<ShippingPage />}
-                    />
+                        <Route
+                            path="*"
+                            element={
+                                <Navigate
+                                    to="/admin"
+                                    replace
+                                />
+                            }
+                        />
 
-                    <Route
-                        path="faq"
-                        element={<FAQPage />}
-                    />
+                    </Route>
 
-                    <Route
-                        path="privacy-policy"
-                        element={<PrivacyPolicyPage />}
-                    />
+                </Routes>
 
-                    <Route
-                        path="terms"
-                        element={<TermsPage />}
-                    />
+                {/* GLOBAL CONFIRMATION DIALOG */}
 
-                    {/* PAGE NOT FOUND */}
+                <ConfirmationDialog />
 
-                    <Route
-                        path="*"
-                        element={
-                            <ComingSoon title="404 — Page Not Found" />
-                        }
-                    />
+            </div>
 
-                </Route>
+            {/* ====================================
+                CINEMATIC GLOBAL LOADING SCREEN
+            ==================================== */}
 
-                {/* ====================================
-                    PROTECTED ADMIN ROUTES
-                ==================================== */}
+            <AnimatePresence
+                onExitComplete={() => {
+                    setIsLoaderExiting(false);
+                }}
+            >
 
-                <Route
-                    path="/admin"
-                    element={
-                        <ProtectedRoute adminOnly>
-                            <AdminLayout />
-                        </ProtectedRoute>
-                    }
-                >
-
-                    <Route
-                        index
-                        element={<AdminDashboard />}
-                    />
-
-                    <Route
-                        path="products"
-                        element={<AdminProductsPage />}
-                    />
-
-                    <Route
-                        path="products/new"
-                        element={
-                            <ProductFormPage key="new" />
-                        }
-                    />
-
-                    <Route
-                        path="products/:id/edit"
-                        element={
-                            <ProductFormPage key="edit" />
-                        }
-                    />
-
-                    <Route
-                        path="inventory"
-                        element={<AdminInventoryPage />}
-                    />
-
-                    <Route
-                        path="orders"
-                        element={<AdminOrdersPage />}
-                    />
-
-                    <Route
-                        path="customers"
-                        element={<AdminCustomersPage />}
-                    />
-
-                    {/* ADMIN REVIEW MANAGEMENT */}
-
-                    <Route
-                        path="reviews"
-                        element={<AdminReviewsPage />}
-                    />
-
-                    <Route
-                        path="analytics"
-                        element={<AdminAnalyticsPage />}
-                    />
-
-                    <Route
-                        path="settings"
-                        element={<AdminSettingsPage />}
-                    />
-
-                    <Route
-                        path="*"
-                        element={
-                            <Navigate
-                                to="/admin"
-                                replace
-                            />
-                        }
-                    />
-
-                </Route>
-
-            </Routes>
-
-            {/* GLOBAL CONFIRMATION DIALOG */}
-
-            <ConfirmationDialog />
-
-            {/* GLOBAL LOADING SCREEN */}
-
-            <AnimatePresence>
-
-                {(isInitializing || isGlobalLoading) && (
+                {showLoadingScreen && (
 
                     <LoadingScreen
                         key="global-loading"
-                        message={
-                            isInitializing
-                                ? "Preparing your experience"
-                                : loadingMessage || "Please wait..."
-                        }
+                        message={screenMessage}
                     />
 
                 )}

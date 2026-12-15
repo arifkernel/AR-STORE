@@ -28,7 +28,7 @@ import {
 import "./HeroBanner.css";
 
 // ========================================
-// PREMIUM HERO COLLECTIONS
+// HERO COLLECTIONS
 // ========================================
 
 const slides = [
@@ -124,15 +124,56 @@ const slides = [
     }
 ];
 
+const SLIDE_DURATION = 6500;
+
 const formatNumber = number =>
     String(number).padStart(2, "0");
 
 // ========================================
-// ANIMATED PRODUCT SHOWCASE
+// BACKGROUND PARTICLES
 // ========================================
 
-const HeroProduct = ({ slide }) => {
+const particles = Array.from(
+    { length: 22 },
+    (_, index) => ({
+        id: index,
+        left: `${(index * 37 + 11) % 100}%`,
+        top: `${(index * 23 + 17) % 100}%`,
+        size: index % 3 === 0 ? 4 : 2,
+        duration: 4 + index % 5,
+        delay: index * 0.17
+    })
+);
 
+const HeroParticles = () => (
+    <div
+        className="ar-hero-particles"
+        aria-hidden="true"
+    >
+        {particles.map(particle => (
+            <span
+                key={particle.id}
+                className="ar-hero-particle"
+                style={{
+                    left: particle.left,
+                    top: particle.top,
+                    width: particle.size,
+                    height: particle.size,
+                    animationDuration:
+                        `${particle.duration}s`,
+                    animationDelay:
+                        `${particle.delay}s`
+                }}
+            />
+        ))}
+    </div>
+);
+
+// ========================================
+// INTERACTIVE 3D PRODUCT SHOWCASE
+// ========================================
+
+const HeroProduct = ({ slide, paused }) => {
     const reduceMotion = useReducedMotion();
 
     const [imageFailed, setImageFailed] =
@@ -154,35 +195,40 @@ const HeroProduct = ({ slide }) => {
     const rotateX = useTransform(
         smoothY,
         [-0.5, 0.5],
-        [10, -10]
+        [16, -16]
     );
 
     const rotateY = useTransform(
         smoothX,
         [-0.5, 0.5],
-        [-12, 12]
+        [-18, 18]
     );
 
     const moveX = useTransform(
         smoothX,
         [-0.5, 0.5],
-        [-18, 18]
+        [-26, 26]
     );
 
     const moveY = useTransform(
         smoothY,
         [-0.5, 0.5],
-        [-12, 12]
+        [-18, 18]
     );
 
     const Icon = slide.icon;
 
-    const handleMouseMove = event => {
-
-        if (reduceMotion) return;
+    const handlePointerMove = event => {
+        if (
+            reduceMotion ||
+            paused ||
+            event.pointerType !== "mouse"
+        ) return;
 
         const bounds =
             event.currentTarget.getBoundingClientRect();
+
+        if (!bounds.width || !bounds.height) return;
 
         mouseX.set(
             (event.clientX - bounds.left) /
@@ -195,7 +241,7 @@ const HeroProduct = ({ slide }) => {
         );
     };
 
-    const resetMouse = () => {
+    const resetPointer = () => {
         mouseX.set(0);
         mouseY.set(0);
     };
@@ -203,13 +249,17 @@ const HeroProduct = ({ slide }) => {
     return (
         <div
             className="ar-hero-product"
-            onMouseMove={handleMouseMove}
-            onMouseLeave={resetMouse}
-            style={{ perspective: 1000 }}
+            onPointerMove={handlePointerMove}
+            onPointerLeave={resetPointer}
+            onPointerCancel={resetPointer}
         >
-
             <div
                 className="ar-hero-product-glow"
+                aria-hidden="true"
+            />
+
+            <div
+                className="ar-hero-energy-core"
                 aria-hidden="true"
             />
 
@@ -228,55 +278,6 @@ const HeroProduct = ({ slide }) => {
                 aria-hidden="true"
             />
 
-            <motion.div
-                className="ar-hero-parallax"
-                style={{
-                    rotateX: reduceMotion ? 0 : rotateX,
-                    rotateY: reduceMotion ? 0 : rotateY,
-                    x: reduceMotion ? 0 : moveX,
-                    y: reduceMotion ? 0 : moveY,
-                    transformStyle: "preserve-3d",
-                    width: "100%",
-                    height: "100%",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center"
-                }}
-            >
-
-                <div className="ar-hero-product-floating">
-
-                    {!imageFailed ? (
-                        <img
-                            src={slide.image}
-                            alt={slide.imageAlt}
-                            draggable={false}
-                            loading="eager"
-                            onError={() =>
-                                setImageFailed(true)
-                            }
-                        />
-                    ) : (
-                        <div className="ar-hero-product-fallback">
-                            <Icon
-                                size={180}
-                                strokeWidth={1}
-                                aria-label={slide.imageAlt}
-                            />
-                        </div>
-                    )}
-
-                </div>
-
-            </motion.div>
-
-            {imageFailed && (
-                <div
-                    className="ar-hero-platform"
-                    aria-hidden="true"
-                />
-            )}
-
             <div
                 className="ar-hero-product-number"
                 aria-hidden="true"
@@ -284,60 +285,99 @@ const HeroProduct = ({ slide }) => {
                 {formatNumber(slide.id)}
             </div>
 
-        </div>
-    );
-};
+            <div
+                className="ar-hero-platform"
+                aria-hidden="true"
+            >
+                <div className="ar-hero-platform-inner" />
+                <div className="ar-hero-platform-light" />
+            </div>
 
-// ========================================
-// FLOATING BACKGROUND PARTICLES
-// ========================================
+            <div
+                className="ar-hero-product-shadow"
+                aria-hidden="true"
+            />
 
-const HeroParticles = () => {
-
-    const reduceMotion = useReducedMotion();
-
-    if (reduceMotion) return null;
-
-    return (
-        <div
-            aria-hidden="true"
-            style={{
-                position: "absolute",
-                inset: 0,
-                overflow: "hidden",
-                pointerEvents: "none",
-                zIndex: -1
-            }}
-        >
-
-            {Array.from({ length: 22 }, (_, index) => (
-
-                <motion.span
-                    key={index}
-                    style={{
-                        position: "absolute",
-                        left: `${(index * 37 + 11) % 100}%`,
-                        top: `${(index * 23 + 17) % 100}%`,
-                        width: index % 3 === 0 ? 3 : 2,
-                        height: index % 3 === 0 ? 3 : 2,
-                        borderRadius: "50%",
-                        background: "#a78bfa",
-                        boxShadow: "0 0 10px #8b5cf6"
-                    }}
+            <motion.div
+                className="ar-hero-parallax"
+                style={{
+                    rotateX:
+                        reduceMotion || paused ? 0 : rotateX,
+                    rotateY:
+                        reduceMotion || paused ? 0 : rotateY,
+                    x: reduceMotion || paused ? 0 : moveX,
+                    y: reduceMotion || paused ? 0 : moveY
+                }}
+            >
+                <motion.div
+                    className="ar-hero-product-reveal"
+                    initial={
+                        reduceMotion
+                            ? false
+                            : {
+                                opacity: 0,
+                                scale: 0.82,
+                                y: 35
+                            }
+                    }
                     animate={{
-                        y: [0, -35, 0],
-                        opacity: [0.1, 0.7, 0.1]
+                        opacity: 1,
+                        scale: 1,
+                        y: 0
                     }}
                     transition={{
-                        duration: 4 + index % 5,
-                        delay: index * 0.17,
-                        repeat: Infinity,
-                        ease: "easeInOut"
+                        duration: reduceMotion ? 0 : 0.75,
+                        ease: [0.22, 1, 0.36, 1]
                     }}
-                />
+                >
+                    <div
+                        className={`ar-hero-product-floating ${
+                            slide.image.endsWith(".png")
+                                ? "ar-hero-transparent"
+                                : ""
+                        }`}
+                    >
+                        {!imageFailed ? (
+                            <img
+                                src={slide.image}
+                                alt={slide.imageAlt}
+                                draggable={false}
+                                loading="eager"
+                                onError={() =>
+                                    setImageFailed(true)
+                                }
+                            />
+                        ) : (
+                            <div
+                                className="ar-hero-product-fallback"
+                                role="img"
+                                aria-label={slide.imageAlt}
+                            >
+                                <Icon
+                                    size={180}
+                                    strokeWidth={1}
+                                    aria-hidden="true"
+                                />
+                            </div>
+                        )}
+                    </div>
+                </motion.div>
+            </motion.div>
 
-            ))}
+            <div
+                className="ar-hero-hud ar-hero-hud-top"
+                aria-hidden="true"
+            >
+                <span />
+                FEATURED COLLECTION
+            </div>
 
+            <div
+                className="ar-hero-hud ar-hero-hud-bottom"
+                aria-hidden="true"
+            >
+                AR / {formatNumber(slide.id)}
+            </div>
         </div>
     );
 };
@@ -347,7 +387,6 @@ const HeroParticles = () => {
 // ========================================
 
 const HeroBanner = () => {
-
     const reduceMotion = useReducedMotion();
 
     const [activeSlide, setActiveSlide] =
@@ -362,76 +401,115 @@ const HeroBanner = () => {
     const [hasFocus, setHasFocus] =
         useState(false);
 
+    const [pageVisible, setPageVisible] =
+        useState(() => !document.hidden);
+
     const slide = slides[activeSlide];
+
+    const animationsPaused =
+        isPaused || !pageVisible;
 
     const canAutoPlay =
         !isPaused &&
         !isHovered &&
         !hasFocus &&
-        !reduceMotion;
+        !reduceMotion &&
+        pageVisible;
 
-    // ====================================
-    // AUTOMATIC SLIDESHOW
-    // ====================================
+    // Pause slideshow in background tabs
 
     useEffect(() => {
+        const handleVisibility = () => {
+            setPageVisible(!document.hidden);
+        };
 
+        document.addEventListener(
+            "visibilitychange",
+            handleVisibility
+        );
+
+        return () => {
+            document.removeEventListener(
+                "visibilitychange",
+                handleVisibility
+            );
+        };
+    }, []);
+
+    // Automatic slideshow
+
+    useEffect(() => {
         if (!canAutoPlay) return;
 
-        const timer = setTimeout(() => {
-
+        const timer = window.setTimeout(() => {
             setActiveSlide(previous =>
                 (previous + 1) % slides.length
             );
+        }, SLIDE_DURATION);
 
-        }, 6500);
-
-        return () => clearTimeout(timer);
-
+        return () => window.clearTimeout(timer);
     }, [activeSlide, canAutoPlay]);
 
-    // ====================================
-    // PRELOAD NEXT PRODUCT IMAGE
-    // ====================================
+    // Preload next product image
 
     useEffect(() => {
-
         const nextIndex =
             (activeSlide + 1) % slides.length;
 
         const image = new Image();
-
         image.src = slides[nextIndex].image;
-
     }, [activeSlide]);
 
-    // ====================================
-    // SLIDER CONTROLS
-    // ====================================
-
     const nextSlide = () => {
-
         setActiveSlide(previous =>
             (previous + 1) % slides.length
         );
     };
 
     const previousSlide = () => {
-
         setActiveSlide(previous =>
             (previous - 1 + slides.length) %
             slides.length
         );
     };
 
+    const reveal = delay => ({
+        initial: reduceMotion
+            ? false
+            : { opacity: 0, y: 24 },
+
+        animate: {
+            opacity: 1,
+            y: 0
+        },
+
+        transition: {
+            duration: reduceMotion ? 0 : 0.55,
+            delay: reduceMotion ? 0 : delay,
+            ease: [0.22, 1, 0.36, 1]
+        }
+    });
+
     return (
         <section
-            className="ar-hero-section"
+            className={`ar-hero-section ${
+                animationsPaused
+                    ? "ar-hero-paused"
+                    : ""
+            }`}
             aria-label="Featured collections"
             aria-roledescription="carousel"
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
-            onFocusCapture={() => setHasFocus(true)}
+            onPointerEnter={event => {
+                if (event.pointerType === "mouse") {
+                    setIsHovered(true);
+                }
+            }}
+            onPointerLeave={() =>
+                setIsHovered(false)
+            }
+            onFocusCapture={() =>
+                setHasFocus(true)
+            }
             onBlurCapture={event => {
                 if (
                     !event.currentTarget.contains(
@@ -446,7 +524,6 @@ const HeroBanner = () => {
                 "--hero-glow": slide.glow
             }}
         >
-
             <div
                 className="ar-hero-background-grid"
                 aria-hidden="true"
@@ -457,7 +534,12 @@ const HeroBanner = () => {
                 aria-hidden="true"
             />
 
-            <HeroParticles />
+            <div
+                className="ar-hero-background-beam"
+                aria-hidden="true"
+            />
+
+            {!reduceMotion && <HeroParticles />}
 
             <div className="container ar-hero-container">
 
@@ -483,95 +565,46 @@ const HeroBanner = () => {
                             y: reduceMotion ? 0 : -15
                         }}
                         transition={{
-                            duration: reduceMotion ? 0 : 0.45
+                            duration: reduceMotion ? 0 : 0.35
                         }}
                     >
-
                         <div className="ar-hero-content">
 
                             <motion.div
                                 className="ar-hero-label"
-                                initial={
-                                    reduceMotion
-                                        ? false
-                                        : { opacity: 0, x: -20 }
-                                }
-                                animate={{
-                                    opacity: 1,
-                                    x: 0
-                                }}
+                                {...reveal(0)}
                             >
                                 <Sparkles size={15} />
-
                                 {slide.label}
-
                             </motion.div>
 
                             <motion.h1
-                                initial={
-                                    reduceMotion
-                                        ? false
-                                        : { opacity: 0, y: 25 }
-                                }
-                                animate={{
-                                    opacity: 1,
-                                    y: 0
-                                }}
-                                transition={{
-                                    delay: reduceMotion ? 0 : 0.1
-                                }}
+                                {...reveal(0.08)}
                             >
-
                                 {slide.title}
 
                                 <span className="ar-hero-highlight">
                                     {slide.highlight}
                                 </span>
-
                             </motion.h1>
 
                             <motion.p
                                 className="ar-hero-description"
-                                initial={
-                                    reduceMotion
-                                        ? false
-                                        : { opacity: 0, y: 20 }
-                                }
-                                animate={{
-                                    opacity: 1,
-                                    y: 0
-                                }}
-                                transition={{
-                                    delay: reduceMotion ? 0 : 0.2
-                                }}
+                                {...reveal(0.16)}
                             >
                                 {slide.description}
                             </motion.p>
 
                             <motion.div
                                 className="ar-hero-actions"
-                                initial={
-                                    reduceMotion
-                                        ? false
-                                        : { opacity: 0, y: 20 }
-                                }
-                                animate={{
-                                    opacity: 1,
-                                    y: 0
-                                }}
-                                transition={{
-                                    delay: reduceMotion ? 0 : 0.3
-                                }}
+                                {...reveal(0.24)}
                             >
-
                                 <Link
                                     to={slide.link}
                                     className="ar-hero-primary-button"
                                 >
                                     {slide.buttonText}
-
                                     <ArrowRight size={20} />
-
                                 </Link>
 
                                 <Link
@@ -580,29 +613,26 @@ const HeroBanner = () => {
                                 >
                                     View Collection
                                 </Link>
-
                             </motion.div>
 
-                            <div className="ar-hero-brand-note">
-
+                            <motion.div
+                                className="ar-hero-brand-note"
+                                {...reveal(0.32)}
+                            >
                                 <span className="ar-hero-live-dot" />
 
                                 DISCOVER. SHOP. ELEVATE.
-
-                            </div>
-
+                            </motion.div>
                         </div>
 
                         <HeroProduct
                             key={slide.id}
                             slide={slide}
+                            paused={animationsPaused}
                         />
-
                     </motion.div>
 
                 </AnimatePresence>
-
-                {/* SLIDER NAVIGATION */}
 
                 <div className="ar-hero-controls">
 
@@ -610,9 +640,7 @@ const HeroBanner = () => {
                         className="ar-hero-pagination"
                         aria-label="Select a slide"
                     >
-
                         {slides.map((item, index) => (
-
                             <button
                                 key={item.id}
                                 type="button"
@@ -631,22 +659,18 @@ const HeroBanner = () => {
                                     setActiveSlide(index)
                                 }
                             />
-
                         ))}
-
                     </div>
 
                     <div className="ar-hero-navigation">
 
                         <span className="ar-hero-slide-count">
-
                             {formatNumber(activeSlide + 1)}
 
                             <span>
                                 {" / "}
                                 {formatNumber(slides.length)}
                             </span>
-
                         </span>
 
                         {!reduceMotion && (
@@ -659,7 +683,9 @@ const HeroBanner = () => {
                                         : "Pause slideshow"
                                 }
                                 onClick={() =>
-                                    setIsPaused(previous => !previous)
+                                    setIsPaused(previous =>
+                                        !previous
+                                    )
                                 }
                             >
                                 {isPaused
@@ -688,11 +714,27 @@ const HeroBanner = () => {
                         </button>
 
                     </div>
+                </div>
 
+                <div
+                    className="ar-hero-timer"
+                    aria-hidden="true"
+                >
+                    {canAutoPlay && (
+                        <motion.div
+                            key={activeSlide}
+                            className="ar-hero-timer-fill"
+                            initial={{ scaleX: 0 }}
+                            animate={{ scaleX: 1 }}
+                            transition={{
+                                duration: SLIDE_DURATION / 1000,
+                                ease: "linear"
+                            }}
+                        />
+                    )}
                 </div>
 
             </div>
-
         </section>
     );
 };

@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import {
     Star,
     MessageSquare,
@@ -27,6 +27,10 @@ const ratingLabels = [
     "Good",
     "Excellent"
 ];
+
+// ========================================
+// STAR RATING COMPONENT
+// ========================================
 
 const RatingStars = ({
     rating = 0,
@@ -77,13 +81,23 @@ const RatingStars = ({
     );
 };
 
+// ========================================
+// PRODUCT REVIEWS
+// ========================================
+
 const ProductReviews = ({
     productId,
     onRatingUpdate
 }) => {
+    const user = useAuthStore(state => state.user);
+
+    const isAuthenticated = useAuthStore(
+        state => state.isAuthenticated
+    );
+
     return (
         <ReviewContent
-            key={productId}
+            key={`${productId}-${isAuthenticated ? user?.id : "guest"}`}
             productId={productId}
             onRatingUpdate={onRatingUpdate}
         />
@@ -94,11 +108,21 @@ const ReviewContent = ({
     productId,
     onRatingUpdate
 }) => {
+    const location = useLocation();
+
     const user = useAuthStore(state => state.user);
 
     const isAuthenticated = useAuthStore(
         state => state.isAuthenticated
     );
+
+    const isInitializing = useAuthStore(
+        state => state.isInitializing
+    );
+
+    const isCustomer =
+        isAuthenticated &&
+        user?.role === "customer";
 
     const [reviews, setReviews] = useState([]);
     const [average, setAverage] = useState(0);
@@ -106,6 +130,9 @@ const ReviewContent = ({
 
     const [myReview, setMyReview] = useState(null);
     const [canReview, setCanReview] = useState(false);
+
+    const [isVerifiedPurchase, setIsVerifiedPurchase] =
+        useState(false);
 
     const [rating, setRating] = useState(0);
     const [comment, setComment] = useState("");
@@ -116,15 +143,20 @@ const ReviewContent = ({
     const [refresh, setRefresh] = useState(0);
 
     const [loading, setLoading] = useState(true);
+
     const [eligibilityLoading, setEligibilityLoading] =
-        useState(false);
+        useState(true);
 
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState("");
+
     const [eligibilityError, setEligibilityError] =
         useState("");
 
-    // Fetch public product reviews
+    // ====================================
+    // FETCH PUBLIC REVIEWS
+    // ====================================
+
     useEffect(() => {
         if (!productId) return;
 
@@ -135,7 +167,7 @@ const ReviewContent = ({
             setError("");
 
             try {
-                const response = await api.get(
+                const { data } = await api.get(
                     `/reviews/product/${productId}`,
                     {
                         params: {
@@ -148,19 +180,21 @@ const ReviewContent = ({
 
                 if (controller.signal.aborted) return;
 
-                const data = response.data;
-
                 setReviews(data.reviews || []);
                 setAverage(Number(data.rating) || 0);
                 setTotalReviews(data.totalReviews || 0);
-                setTotalPages(Math.max(1, data.totalPages || 1));
 
-                if (
-                    page > 1 &&
-                    page > Math.max(1, data.totalPages || 1)
-                ) {
-                    setPage(Math.max(1, data.totalPages || 1));
+                const pages = Math.max(
+                    1,
+                    data.totalPages || 1
+                );
+
+                setTotalPages(pages);
+
+                if (page > pages) {
+                    setPage(pages);
                 }
+
             } catch (err) {
                 if (!controller.signal.aborted) {
                     setError(getErrorMessage(err));
@@ -175,22 +209,28 @@ const ReviewContent = ({
         loadReviews();
 
         return () => controller.abort();
+
     }, [productId, page, refresh]);
 
-    // Check verified purchase eligibility
+    // ====================================
+    // CHECK CUSTOMER REVIEW ELIGIBILITY
+    // ====================================
+
     useEffect(() => {
         setMyReview(null);
         setCanReview(false);
+        setIsVerifiedPurchase(false);
         setEligibilityError("");
         setEditing(false);
         setRating(0);
         setComment("");
 
-        if (
-            !productId ||
-            !isAuthenticated ||
-            user?.role !== "customer"
-        ) {
+        if (isInitializing) {
+            setEligibilityLoading(true);
+            return;
+        }
+
+        if (!productId || !isCustomer) {
             setEligibilityLoading(false);
             return;
         }
@@ -201,7 +241,7 @@ const ReviewContent = ({
             setEligibilityLoading(true);
 
             try {
-                const response = await api.get(
+                const { data } = await api.get(
                     `/reviews/product/${productId}/me`,
                     {
                         signal: controller.signal
@@ -210,11 +250,21 @@ const ReviewContent = ({
 
                 if (controller.signal.aborted) return;
 
-                setMyReview(response.data.review || null);
-                setCanReview(Boolean(response.data.canReview));
+                setMyReview(data.review || null);
+
+                setCanReview(
+                    data.canReview === true
+                );
+
+                setIsVerifiedPurchase(
+                    data.isVerifiedPurchase === true
+                );
+
             } catch (err) {
                 if (!controller.signal.aborted) {
-                    setEligibilityError(getErrorMessage(err));
+                    setEligibilityError(
+                        getErrorMessage(err)
+                    );
                 }
             } finally {
                 if (!controller.signal.aborted) {
@@ -226,19 +276,30 @@ const ReviewContent = ({
         loadEligibility();
 
         return () => controller.abort();
+
     }, [
         productId,
-        isAuthenticated,
+        isCustomer,
+        isInitializing,
         user?.id,
-        user?.role,
         refresh
     ]);
 
+    // ====================================
+    // REFRESH REVIEW DATA
+    // ====================================
+
     const refreshReviews = data => {
         setPage(1);
+        setCanReview(false);
+        setEligibilityLoading(true);
         setRefresh(value => value + 1);
 
-        if (typeof onRatingUpdate === "function") {
+        if (
+            typeof onRatingUpdate === "function" &&
+            Number.isFinite(data.rating) &&
+            Number.isFinite(data.numReviews)
+        ) {
             onRatingUpdate({
                 rating: data.rating,
                 numReviews: data.numReviews
@@ -246,21 +307,32 @@ const ReviewContent = ({
         }
     };
 
-    // Submit or update a review
+    // ====================================
+    // SUBMIT OR UPDATE REVIEW
+    // ====================================
+
     const handleSubmit = async event => {
         event.preventDefault();
 
-        if (submitting || eligibilityLoading) return;
-
         if (
-            !isAuthenticated ||
-            user?.role !== "customer" ||
-            (!canReview && !(editing && myReview))
+            submitting ||
+            eligibilityLoading ||
+            isInitializing ||
+            !isCustomer
         ) {
             return;
         }
 
-        if (rating < 1 || rating > 5) {
+        if (!canReview && !(editing && myReview)) {
+            toast.error("You cannot submit another review.");
+            return;
+        }
+
+        if (
+            !Number.isInteger(rating) ||
+            rating < 1 ||
+            rating > 5
+        ) {
             toast.error("Please select a star rating.");
             return;
         }
@@ -306,25 +378,37 @@ const ReviewContent = ({
             setEditing(false);
 
             refreshReviews(response.data);
+
         } catch (err) {
             toast.error(getErrorMessage(err));
+
         } finally {
             setSubmitting(false);
         }
     };
 
-    // Edit own review
+    // ====================================
+    // EDIT OWN REVIEW
+    // ====================================
+
     const handleEdit = () => {
-        if (!myReview || submitting) return;
+        if (!myReview || submitting || !isCustomer) {
+            return;
+        }
 
         setRating(myReview.rating);
         setComment(myReview.comment);
         setEditing(true);
     };
 
-    // Delete own review
+    // ====================================
+    // DELETE OWN REVIEW
+    // ====================================
+
     const handleDelete = async () => {
-        if (!myReview || submitting) return;
+        if (!myReview || submitting || !isCustomer) {
+            return;
+        }
 
         const confirmed = window.confirm(
             "Are you sure you want to delete your review?"
@@ -347,8 +431,10 @@ const ReviewContent = ({
             setComment("");
 
             refreshReviews(response.data);
+
         } catch (err) {
             toast.error(getErrorMessage(err));
+
         } finally {
             setSubmitting(false);
         }
@@ -374,16 +460,21 @@ const ReviewContent = ({
     };
 
     const showForm =
-        isAuthenticated &&
-        user?.role === "customer" &&
+        isCustomer &&
+        !isInitializing &&
         !eligibilityLoading &&
         !eligibilityError &&
         (canReview || (editing && myReview));
 
+    // ====================================
+    // RENDER
+    // ====================================
+
     return (
         <section className="ar-product-reviews">
 
-            {/* Section heading */}
+            {/* SECTION HEADING */}
+
             <div className="ar-review-heading">
                 <div>
                     <span className="ar-review-eyebrow">
@@ -401,7 +492,8 @@ const ReviewContent = ({
                 <MessageSquare size={30} />
             </div>
 
-            {/* Rating summary */}
+            {/* RATING SUMMARY */}
+
             <div className="ar-review-summary">
                 <div className="ar-review-score">
                     {loading ? "—" : average.toFixed(1)}
@@ -416,23 +508,27 @@ const ReviewContent = ({
                 </p>
             </div>
 
-            {/* Login requirement */}
-            {!isAuthenticated && (
+            {/* LOGIN REQUIREMENT */}
+
+            {!isInitializing && !isAuthenticated && (
                 <div className="ar-review-notice">
                     <UserRound size={22} />
 
                     <div>
                         <h4>Want to share your experience?</h4>
+
                         <p>
-                            Sign in to review your
-                            delivered purchases.
+                            Sign in to rate and review
+                            this product.
                         </p>
                     </div>
 
                     <Link
                         to="/login"
                         state={{
-                            from: `/product/${productId}`
+                            from:
+                                location.pathname +
+                                location.search
                         }}
                         className="ar-review-login"
                     >
@@ -441,18 +537,41 @@ const ReviewContent = ({
                 </div>
             )}
 
-            {/* Eligibility loading */}
-            {eligibilityLoading && (
+            {/* ADMIN NOTICE */}
+
+            {!isInitializing &&
+                isAuthenticated &&
+                !isCustomer && (
+                    <div className="ar-review-notice">
+                        <UserRound size={22} />
+
+                        <div>
+                            <h4>Customer reviews</h4>
+
+                            <p>
+                                Only customer accounts can
+                                submit product reviews.
+                            </p>
+                        </div>
+                    </div>
+                )}
+
+            {/* ELIGIBILITY LOADING */}
+
+            {(isInitializing ||
+                (isCustomer && eligibilityLoading)) && (
                 <div className="ar-review-loading">
                     <Loader2 size={20} />
-                    Checking review eligibility...
+                    Checking review availability...
                 </div>
             )}
 
-            {/* Eligibility error */}
-            {eligibilityError && (
+            {/* ELIGIBILITY ERROR */}
+
+            {isCustomer && eligibilityError && (
                 <div className="ar-review-error">
                     <AlertCircle size={20} />
+
                     <span>{eligibilityError}</span>
 
                     <button
@@ -464,74 +583,90 @@ const ReviewContent = ({
                 </div>
             )}
 
-            {/* Purchase requirement */}
-            {isAuthenticated &&
-                user?.role === "customer" &&
+            {/* REVIEW UNAVAILABLE */}
+
+            {isCustomer &&
+                !isInitializing &&
                 !eligibilityLoading &&
                 !eligibilityError &&
                 !canReview &&
                 !myReview && (
                     <div className="ar-review-notice">
-                        <BadgeCheck size={24} />
+                        <AlertCircle size={22} />
 
                         <div>
-                            <h4>Verified purchases only</h4>
+                            <h4>Review unavailable</h4>
+
                             <p>
-                                You can review this product
-                                once your order is delivered.
+                                Reviews are currently unavailable
+                                for this account or product.
                             </p>
                         </div>
 
-                        <Link
-                            to="/account/orders"
+                        <button
+                            type="button"
                             className="ar-review-login"
+                            onClick={() => setRefresh(v => v + 1)}
                         >
-                            My Orders
-                        </Link>
+                            Retry
+                        </button>
                     </div>
                 )}
 
-            {/* Customer's own review */}
-            {myReview && !editing && (
-                <div className="ar-review-own">
-                    <div className="ar-review-own-header">
-                        <h3>Your Review</h3>
+            {/* CUSTOMER'S OWN REVIEW */}
 
-                        <div className="ar-review-actions">
-                            <button
-                                type="button"
-                                disabled={submitting}
-                                onClick={handleEdit}
-                                aria-label="Edit review"
-                            >
-                                <Pencil size={17} />
-                            </button>
+            {isCustomer &&
+                !isInitializing &&
+                !eligibilityLoading &&
+                myReview &&
+                !editing && (
+                    <div className="ar-review-own">
+                        <div className="ar-review-own-header">
+                            <h3>Your Review</h3>
 
-                            <button
-                                type="button"
-                                disabled={submitting}
-                                onClick={handleDelete}
-                                className="ar-review-delete"
-                                aria-label="Delete review"
-                            >
-                                <Trash2 size={17} />
-                            </button>
+                            <div className="ar-review-actions">
+                                <button
+                                    type="button"
+                                    disabled={submitting}
+                                    onClick={handleEdit}
+                                    aria-label="Edit review"
+                                >
+                                    <Pencil size={17} />
+                                </button>
+
+                                <button
+                                    type="button"
+                                    disabled={submitting}
+                                    onClick={handleDelete}
+                                    className="ar-review-delete"
+                                    aria-label="Delete review"
+                                >
+                                    <Trash2 size={17} />
+                                </button>
+                            </div>
                         </div>
+
+                        <RatingStars rating={myReview.rating} />
+
+                        {myReview.isVerifiedPurchase && (
+                            <span className="ar-review-verified">
+                                <BadgeCheck size={15} />
+                                Verified Purchase
+                            </span>
+                        )}
+
+                        <p>{myReview.comment}</p>
+
+                        {!myReview.isVisible && (
+                            <span className="ar-review-hidden">
+                                Hidden by administrator
+                            </span>
+                        )}
                     </div>
+                )}
 
-                    <RatingStars rating={myReview.rating} />
+            {/* REVIEW FORM */}
 
-                    <p>{myReview.comment}</p>
-
-                    {!myReview.isVisible && (
-                        <span className="ar-review-hidden">
-                            Hidden by administrator
-                        </span>
-                    )}
-                </div>
-            )}
-
-            {/* Review form */}
             {showForm && (
                 <form
                     className="ar-review-form"
@@ -543,10 +678,17 @@ const ReviewContent = ({
                             : "Write a Review"}
                     </h3>
 
-                    <div className="ar-review-verified">
-                        <BadgeCheck size={17} />
-                        Verified Purchase
-                    </div>
+                    {isVerifiedPurchase ? (
+                        <div className="ar-review-verified">
+                            <BadgeCheck size={17} />
+                            Verified Purchase
+                        </div>
+                    ) : (
+                        <p>
+                            Share your honest opinion
+                            about this product.
+                        </p>
+                    )}
 
                     <div className="ar-review-rating-input">
                         <p>Rate your experience</p>
@@ -571,7 +713,7 @@ const ReviewContent = ({
                         onChange={event =>
                             setComment(event.target.value)
                         }
-                        placeholder="Share your experience with this product..."
+                        placeholder="Share your opinion about this product..."
                         maxLength={1000}
                         rows={5}
                         disabled={submitting}
@@ -583,6 +725,7 @@ const ReviewContent = ({
                     </div>
 
                     <div className="ar-review-form-actions">
+
                         {editing && (
                             <button
                                 type="button"
@@ -617,7 +760,8 @@ const ReviewContent = ({
                 </form>
             )}
 
-            {/* Public reviews */}
+            {/* PUBLIC REVIEWS */}
+
             <div className="ar-review-list">
                 <h3>Customer Reviews</h3>
 
@@ -642,10 +786,12 @@ const ReviewContent = ({
                 ) : reviews.length === 0 ? (
                     <div className="ar-review-empty">
                         <MessageSquare size={42} />
+
                         <h3>No reviews yet</h3>
+
                         <p>
-                            Be the first verified customer
-                            to review this product.
+                            Be the first customer to
+                            review this product.
                         </p>
                     </div>
                 ) : (
@@ -655,6 +801,7 @@ const ReviewContent = ({
                             key={review._id}
                         >
                             <div className="ar-review-card-header">
+
                                 <div className="ar-review-avatar">
                                     {review.user?.avatar ? (
                                         <img
@@ -702,6 +849,8 @@ const ReviewContent = ({
                         </article>
                     ))
                 )}
+
+                {/* PAGINATION */}
 
                 {!loading && !error && totalPages > 1 && (
                     <div className="ar-review-pagination">
